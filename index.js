@@ -109,8 +109,8 @@ builder.defineStreamHandler(async ({ type, id }) => {
         if (rawUrl.startsWith('acestream://') || isAceHash) {
             const contentId = rawUrl.replace('acestream://', '');
             streams.push({
-                name: 'AceStream (Motor)',
-                title: `${item.label}\n[Reproducir en Stremio]`,
+                name: 'AceStream',
+                title: item.label,
                 url: `${ACESTREAM_ENGINE}/ace/getstream?id=${contentId}`
             });
         } else {
