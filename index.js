@@ -6,6 +6,18 @@ const JSON_URL = process.env.JSON_URL || '';
 const M3U_URL = process.env.M3U_URL || '';
 const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://127.0.0.1:6878';
+/**
+ * Centra el logo en un lienzo 16:9 con márgenes y fondo oscuro uniforme
+ */
+function formatLogoUrl(originalUrl) {
+    if (!originalUrl) return 'https://via.placeholder.com/400x225/141414/FFFFFF?text=TV';
+    // Evitar doble procesamiento si ya es un placeholder
+    if (originalUrl.includes('via.placeholder.com')) return originalUrl;
+
+    const encoded = encodeURIComponent(originalUrl);
+    // w=400, h=225 (16:9), fit=contain (no recorta el logo), cbg=141414 (fondo oscuro), pad=25 (margen interior)
+    return `https://wsrv.nl/?url=${encoded}&w=400&h=225&fit=contain&cbg=141414&pad=25`;
+}
 
 const manifest = {
     id: 'org.custom.iptv.epg',
