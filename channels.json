@@ -1,0 +1,22 @@
+[
+  {
+    "name": "M+ Liga de Campeones HD",
+    "tvgId": "M+ Liga de Campeones HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png",
+    "genre": "Nacionales",
+    "streams": [
+      {
+        "label": "M+ Liga de Campeones HD",
+        "url": "3a996d7b2b971e9e3ddd42784081de12f8d1c483"
+      },
+      {
+        "label": "M+ Liga de Campeones HD (opción 2)",
+        "url": "e880ab7163b092526a6c85c578d04a5a66658b9e"
+      },
+      {
+        "label": "M+ Liga de Campeones HD (opción 3)",
+        "url": "ac21a32b6a6eaded381caa508d1a83c796b36cba"
+      }
+    ]
+  }
+]
