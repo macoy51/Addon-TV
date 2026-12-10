@@ -2,7 +2,7 @@ const { addonBuilder, serveHTTP } = require('stremio-addon-sdk');
 const { getIPTVData, getCurrentProgram } = require('./parser');
 
 // Variables de entorno (configúralas en Render o aquí mismo para pruebas locales)
-const M3U_URL = process.env.M3U_URL || 'https://pastebin.com/raw/9Snz9p2f';
+const M3U_URL = process.env.M3U_URL || 'https://pastebin.com/raw/HcSCuTFp';
 const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
 // Dirección de tu motor AceStream local (por defecto en PC/Android es 127.0.0.1:6878)
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://127.0.0.1:6878';
