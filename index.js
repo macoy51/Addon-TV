@@ -113,11 +113,6 @@ builder.defineStreamHandler(async ({ type, id }) => {
                 title: `${item.label}\n[Reproducir en Stremio]`,
                 url: `${ACESTREAM_ENGINE}/ace/getstream?id=${contentId}`
             });
-            streams.push({
-                name: 'AceStream (App)',
-                title: `${item.label}\n[Abrir App externa]`,
-                externalUrl: `acestream://${contentId}`
-            });
         } else {
             streams.push({
                 name: 'IPTV Directo',
