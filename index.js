@@ -4,7 +4,7 @@ const { getIPTVData, getCurrentProgram } = require('./parser');
 // Variables de entorno en Render (puedes dejar vacías las que no uses)
 const JSON_URL = process.env.JSON_URL || '';
 const M3U_URL = process.env.M3U_URL || '';
-const EPG_URL = process.env.EPG_URL || '';
+const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://127.0.0.1:6878';
 
 const manifest = {
