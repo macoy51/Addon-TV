@@ -1,17 +1,17 @@
 const { addonBuilder, serveHTTP } = require('stremio-addon-sdk');
 const { getIPTVData, getCurrentProgram } = require('./parser');
 
-// Variables de entorno (configúralas en Render o aquí mismo para pruebas locales)
-const M3U_URL = process.env.M3U_URL || 'https://tu-servidor.com/lista.m3u';
-const EPG_URL = process.env.EPG_URL || 'https://tu-servidor.com/epg.xml';
-// Dirección de tu motor AceStream local (por defecto en PC/Android es 127.0.0.1:6878)
+// Variables de entorno en Render (puedes dejar vacías las que no uses)
+const JSON_URL = process.env.JSON_URL || '';
+const M3U_URL = process.env.M3U_URL || '';
+const EPG_URL = process.env.EPG_URL || '';
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://127.0.0.1:6878';
 
 const manifest = {
     id: 'org.custom.iptv.epg',
-    version: '1.0.0',
+    version: '1.1.0',
     name: 'Mis Canales TV + EPG',
-    description: 'Canales IPTV (M3U / AceStream) con guía EPG integrada',
+    description: 'Canales IPTV agrupados (JSON / M3U / AceStream) con EPG',
     resources: ['catalog', 'meta', 'stream'],
     types: ['tv'],
     idPrefixes: ['iptv_'],
@@ -30,11 +30,10 @@ const manifest = {
 
 const builder = new addonBuilder(manifest);
 
-// 1. CATÁLOGO: Lista todos los canales y permite filtrar por grupo o búsqueda
 builder.defineCatalogHandler(async ({ type, id, extra }) => {
     if (type !== 'tv' || id !== 'iptv_catalog') return { metas: [] };
 
-    const { channels, epg } = await getIPTVData(M3U_URL, EPG_URL);
+    const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
     let filtered = channels;
 
     if (extra && extra.genre) {
@@ -55,23 +54,24 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             poster: ch.poster || 'https://via.placeholder.com/300x450.png?text=TV',
             posterShape: 'square',
             genres: [ch.genre],
-            description: prog ? `🔴 AHORA: ${prog.now}\n⏭️ SIGUIENTE: ${prog.next}` : 'Sin información EPG'
+            description: prog
+                ? `🔴 AHORA: ${prog.now}\n⏭️ SIGUIENTE: ${prog.next}\n📡 Enlaces disponibles: ${ch.streams.length}`
+                : `📡 Enlaces disponibles: ${ch.streams.length}`
         };
     });
 
     return { metas };
 });
 
-// 2. METADATOS: Muestra la sinopsis completa del programa actual al entrar al canal
 builder.defineMetaHandler(async ({ type, id }) => {
     if (type !== 'tv') return { meta: null };
 
-    const { channels, epg } = await getIPTVData(M3U_URL, EPG_URL);
+    const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
     const channel = channels.find(ch => ch.id === id);
     if (!channel) return { meta: null };
 
     const prog = getCurrentProgram(epg, channel.tvgId);
-    let description = `Canal: ${channel.name}\nCategoría: ${channel.genre}`;
+    let description = `Canal: ${channel.name}\nCategoría: ${channel.genre}\nFuentes disponibles: ${channel.streams.length}`;
 
     if (prog) {
         description = `🔴 EN EMISIÓN: ${prog.now}\n\n${prog.desc}\n\n⏭️ A CONTINUACIÓN: ${prog.next}`;
@@ -91,44 +91,45 @@ builder.defineMetaHandler(async ({ type, id }) => {
     };
 });
 
-// 3. STREAM: Devuelve el enlace listo para reproducir (M3U8, TS, MP4 o AceStream)
 builder.defineStreamHandler(async ({ type, id }) => {
     if (type !== 'tv') return { streams: [] };
 
-    const { channels } = await getIPTVData(M3U_URL, EPG_URL);
+    const { channels } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
     const channel = channels.find(ch => ch.id === id);
-    if (!channel || !channel.url) return { streams: [] };
+    if (!channel || !channel.streams.length) return { streams: [] };
 
     const streams = [];
-    const rawUrl = channel.url.trim();
 
-    // Soporte para enlaces acestream://
-    if (rawUrl.startsWith('acestream://')) {
-        const contentId = rawUrl.replace('acestream://', '');
-        streams.push({
-            name: 'AceStream (Motor Local)',
-            title: `${channel.name} [AceStream HTTP]`,
-            // Convierte el hash de AceStream a stream HTTP reproducible por Stremio
-            url: `${ACESTREAM_ENGINE}/ace/getstream?id=${contentId}`
-        });
-        streams.push({
-            name: 'AceStream (Externo)',
-            title: `Abrir en App AceStream externa`,
-            externalUrl: rawUrl
-        });
-    } else {
-        // Soporte para HTTP, HTTPS, M3U8, TS, MP4
-        streams.push({
-            name: 'IPTV Directo',
-            title: `${channel.name} (En vivo)`,
-            url: rawUrl
-        });
+    for (const item of channel.streams) {
+        const rawUrl = item.url.trim();
+
+        // Detecta si empieza por acestream:// o si es directamente un hash hexadecimal de 40 caracteres
+        const isAceHash = /^[a-f0-9]{40}$/i.test(rawUrl);
+
+        if (rawUrl.startsWith('acestream://') || isAceHash) {
+            const contentId = rawUrl.replace('acestream://', '');
+            streams.push({
+                name: 'AceStream (Motor)',
+                title: `${item.label}\n[Reproducir en Stremio]`,
+                url: `${ACESTREAM_ENGINE}/ace/getstream?id=${contentId}`
+            });
+            streams.push({
+                name: 'AceStream (App)',
+                title: `${item.label}\n[Abrir App externa]`,
+                externalUrl: `acestream://${contentId}`
+            });
+        } else {
+            streams.push({
+                name: 'IPTV Directo',
+                title: item.label,
+                url: rawUrl
+            });
+        }
     }
 
     return { streams };
 });
 
-// Iniciar servidor compatible con Render (usa process.env.PORT)
 const PORT = process.env.PORT || 7000;
 serveHTTP(builder.getInterface(), { port: PORT });
 console.log(`Addon de Stremio corriendo en el puerto ${PORT}`);
