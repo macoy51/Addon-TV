@@ -51,8 +51,8 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             id: ch.id,
             type: 'tv',
             name: ch.name,
-            poster: ch.poster || 'https://via.placeholder.com/300x450.png?text=TV',
-            posterShape: 'square',
+            poster: ch.poster || 'https://via.placeholder.com/400x225.png?text=TV',
+            posterShape: 'landscape', // Cambiado de 'square' a 'landscape'
             genres: [ch.genre],
             description: prog
                 ? `🔴 AHORA: ${prog.now}\n⏭️ SIGUIENTE: ${prog.next}\n📡 Enlaces disponibles: ${ch.streams.length}`
@@ -82,9 +82,10 @@ builder.defineMetaHandler(async ({ type, id }) => {
             id: channel.id,
             type: 'tv',
             name: channel.name,
-            poster: channel.poster || 'https://via.placeholder.com/300x450.png?text=TV',
+            poster: channel.poster || 'https://via.placeholder.com/400x225.png?text=TV',
+            logo: channel.poster || '', // Stremio centra el logo automáticamente en la ficha del canal
             background: channel.poster || '',
-            posterShape: 'square',
+            posterShape: 'landscape',
             genres: [channel.genre],
             description: description
         }
