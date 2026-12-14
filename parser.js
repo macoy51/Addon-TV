@@ -268,4 +268,13 @@ function getCurrentProgram(epgMap, tvgId) {
     return null;
 }
 
-module.exports = { getIPTVData, getCurrentProgram };
+function clearCache() {
+    cache = {
+        channels: [],
+        epg: {},
+        lastUpdated: 0
+    };
+    console.log('Caché de canales y EPG limpiada manualmente.');
+}
+
+module.exports = { getIPTVData, getCurrentProgram, clearCache };
