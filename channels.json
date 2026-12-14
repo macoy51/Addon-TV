@@ -1,1 +1,95 @@
-
+[
+  {
+     "name": "M+ LaLiga HD",
+    "tvgId": "M+ LaLiga HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "M+ LaLiga HD",
+        "url": "623f9ce3c4adfcd9771da41a6cc433632cf2c680"
+      },
+      {
+        "label": "M+ LaLiga HD (opción 2)",
+        "url": "2816e0c7e4f6a19a0cc9d1c363936a186ab89771"
+      },
+      {
+        "label": "M+ LaLiga HD (opción 3)",
+        "url": "31c19ffb3472c289c5bbbbc174449c8ed0d19e38"
+      }
+    ]
+  },
+  {
+     "name": "DAZN LaLiga HD",
+    "tvgId": "DAZN LaLiga HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN LaLiga HD",
+        "url": "dda5d2cace9bc4cb0918e62bc50d657d4a10496a"
+      },
+      {
+        "label": "DAZN LaLiga HD (opción 2)",
+        "url": "3097d7e7ff0fe414711ee067a841168b6f5671cb"
+      },
+      {
+        "label": "DAZN LaLiga HD (opción 3)",
+        "url": "7f11f3366b520f71adedddf6ff1ad70362cc6a65"
+      }
+    ]
+  },
+ {
+     "name": "M+ Liga de Campeones HD",
+    "tvgId": "M+ Liga de Campeones HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "M+ Liga de Campeones HD",
+        "url": "3a996d7b2b971e9e3ddd42784081de12f8d1c483"
+      },
+      {
+        "label": "M+ Liga de Campeones HD (opción 2)",
+        "url": "e880ab7163b092526a6c85c578d04a5a66658b9e"
+      },
+      {
+        "label": "M+ Liga de Campeones HD (opción 3)",
+        "url": "ac21a32b6a6eaded381caa508d1a83c796b36cba"
+      }
+    ]
+  },
+ 
+  {
+    "name": "La 2",
+    "tvgId": "La2.es",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Logo_TVE-2.svg/512px-Logo_TVE-2.svg.png",
+    "genre": "Nacionales",
+    "streams": [
+      {
+        "label": "FHD 1080p (Oficial)",
+        "url": "https://ztnr.rtve.es/ztnr/1688885.m3u8"
+      }
+    ]
+  },
+  {
+    "name": "Canal Deportes 1",
+    "tvgId": "Deportes1.es",
+    "poster": "https://via.placeholder.com/500x500.png?text=Deportes+1",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "1080p 50fps (AceStream Opción 1)",
+        "url": "acestream://9876543210fedcba9876543210fedcba98765432"
+      },
+      {
+        "label": "1080p (AceStream Opción 2)",
+        "url": "acestream://fedcba9876543210fedcba9876543210fedcba98"
+      },
+      {
+        "label": "720p (Enlace M3U8)",
+        "url": "https://ejemplo-stream.com/deportes1/playlist.m3u8"
+      }
+    ]
+  }
+]
