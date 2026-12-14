@@ -1,24 +1,42 @@
-{
-  "channels": [
-    {
-      "acestream_ids": [
-        "3097d7e7ff0fe414711ee067a841168b6f5671cb",
-        "dda5d2cace9bc4cb0918e62bc50d657d4a10496a"
-      ],
-      "active": true,
-      "category": "Deportes",
-      "epg_id": "DAZN LaLiga HD",
-      "last_checked": "17:49:42",
-      "logo": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png",
-      "name": "DAZN LaLiga HD",
-      "status": "online",
-      "uid": "16456ef0"
-    }
-  ],
-  "config": {
-    "engine_url": "http://acestream-engine:6878",
-    "epg_url": "https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml",
-    "stream_mode": "getstream",
-    "updated_at": "2026-12-14 17:49:54"
+[
+  {
+    "name": "M+ LaLiga HD",
+    "tvgId": "M+ LaLiga HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "M+ LaLiga HD",
+        "url": "acestream://dda5d2cace9bc4cb0918e62bc50d657d4a10496a"
+      },
+      {
+        "label": "M+ LaLiga HD (opción 2)",
+        "url": "acestream://3097d7e7ff0fe414711ee067a841168b6f5671cb"
+      },
+      {
+        "label": "M+ LaLiga HD (opción 3)",
+        "url": "acestream://31c19ffb3472c289c5bbbbc174449c8ed0d19e38"
+      }
+    ]
+  },
+  {
+    "name": "DAZN LaLiga HD",
+    "tvgId": "DAZN LaLiga HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN LaLiga HD",
+        "url": "acestream://dda5d2cace9bc4cb0918e62bc50d657d4a10496a"
+      },
+      {
+        "label": "DAZN LaLiga HD (opción 2)",
+        "url": "acestream://3097d7e7ff0fe414711ee067a841168b6f5671cb"
+      },
+      {
+        "label": "DAZN LaLiga HD (opción 3)",
+        "url": "acestream://7f11f3366b520f71adedddf6ff1ad70362cc6a65"
+      }
+    ]
   }
-}
+]
