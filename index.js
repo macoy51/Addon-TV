@@ -19,15 +19,15 @@ function formatLogoUrl(originalUrl) {
 
 const manifest = {
     id: 'org.custom.iptv.epg',
-    version: '1.2.0',
+    version: '1.3.0', // Subimos versión para que Stremio/Nuvio actualicen la estructura
     name: 'Mis Canales TV + EPG',
     description: 'Canales IPTV agrupados (JSON / M3U / AceStream) con EPG',
     resources: ['catalog', 'meta', 'stream'],
-    types: ['tv'],
+    types: ['movie'], // Cambiado de 'tv' a 'movie' para evitar auto-play
     idPrefixes: ['iptv_'],
     catalogs: [
         {
-            type: 'tv',
+            type: 'movie', // Cambiado de 'tv' a 'movie'
             id: 'iptv_catalog',
             name: 'Canales TV',
             extra: [
@@ -41,7 +41,7 @@ const manifest = {
 const builder = new addonBuilder(manifest);
 
 builder.defineCatalogHandler(async ({ type, id, extra }) => {
-    if (type !== 'tv' || id !== 'iptv_catalog') return { metas: [] };
+    if (type !== 'movie' || id !== 'iptv_catalog') return { metas: [] };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
     let filtered = channels;
@@ -59,7 +59,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
         const prog = getCurrentProgram(epg, ch.tvgId);
         return {
             id: ch.id,
-            type: 'tv',
+            type: 'movie', // Cambiado a 'movie'
             name: ch.name,
             poster: formatLogoUrl(ch.poster),
             posterShape: 'landscape',
@@ -74,7 +74,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
 });
 
 builder.defineMetaHandler(async ({ type, id }) => {
-    if (type !== 'tv') return { meta: null };
+    if (type !== 'movie') return { meta: null };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
     const channel = channels.find(ch => ch.id === id);
@@ -90,7 +90,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
     return {
         meta: {
             id: channel.id,
-            type: 'tv',
+            type: 'movie', // Cambiado a 'movie'
             name: channel.name,
             poster: formatLogoUrl(channel.poster),
             logo: channel.poster || '',
@@ -103,7 +103,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
 });
 
 builder.defineStreamHandler(async ({ type, id }) => {
-    if (type !== 'tv') return { streams: [] };
+    if (type !== 'movie') return { streams: [] };
 
     const { channels } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
     const channel = channels.find(ch => ch.id === id);
@@ -111,25 +111,32 @@ builder.defineStreamHandler(async ({ type, id }) => {
 
     const streams = [];
 
-    for (const item of channel.streams) {
+    channel.streams.forEach((item, index) => {
         const rawUrl = item.url.trim();
         const isAceHash = /^[a-f0-9]{40}$/i.test(rawUrl);
+
+        // Asignar un bingeGroup distinto a cada enlace evita que el reproductor los agrupe o auto-seleccione
+        const hints = {
+            bingeGroup: `${channel.id}_stream_${index}_${Date.now()}`
+        };
 
         if (rawUrl.startsWith('acestream://') || isAceHash) {
             const contentId = rawUrl.replace('acestream://', '');
             streams.push({
                 name: 'AceStream',
                 title: item.label,
-                url: `${ACESTREAM_ENGINE}/ace/getstream?id=${contentId}`
+                url: `${ACESTREAM_ENGINE}/ace/getstream?id=${contentId}`,
+                behaviorHints: hints
             });
         } else {
             streams.push({
                 name: 'IPTV Directo',
                 title: item.label,
-                url: rawUrl
+                url: rawUrl,
+                behaviorHints: hints
             });
         }
-    }
+    });
 
     return { streams };
 });
