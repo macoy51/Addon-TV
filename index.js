@@ -1,15 +1,25 @@
-const { addonBuilder, serveHTTP } = require('stremio-addon-sdk');
-const { getIPTVData, getCurrentProgram } = require('./parser');
+const express = require('express');
+const { addonBuilder, getRouter } = require('stremio-addon-sdk');
+const { getIPTVData, getCurrentProgram, clearCache } = require('./parser');
+const { renderAdminHTML } = require('./admin');
 
-// Variables de entorno en Render (puedes dejar vacías las que no uses)
+// Variables de entorno en Render
 const JSON_URL = process.env.JSON_URL || '';
 const M3U_URL = process.env.M3U_URL || '';
 const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://127.0.0.1:6878';
+const ADMIN_PASS = process.env.ADMIN_PASS || ''; // Opcional: protege /admin con contraseña
+
+function formatLogoUrl(originalUrl) {
+    if (!originalUrl) return 'https://via.placeholder.com/400x225/141414/FFFFFF?text=TV';
+    if (originalUrl.includes('via.placeholder.com')) return originalUrl;
+    const encoded = encodeURIComponent(originalUrl);
+    return `https://wsrv.nl/?url=${encoded}&w=400&h=225&fit=contain&cbg=141414&pad=30`;
+}
 
 const manifest = {
     id: 'org.custom.iptv.epg',
-    version: '1.1.0',
+    version: '1.2.0',
     name: 'Mis Canales TV + EPG',
     description: 'Canales IPTV agrupados (JSON / M3U / AceStream) con EPG',
     resources: ['catalog', 'meta', 'stream'],
@@ -51,8 +61,8 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             id: ch.id,
             type: 'tv',
             name: ch.name,
-            poster: ch.poster || 'https://via.placeholder.com/400x225.png?text=TV',
-            posterShape: 'landscape', // Cambiado de 'square' a 'landscape'
+            poster: formatLogoUrl(ch.poster),
+            posterShape: 'landscape',
             genres: [ch.genre],
             description: prog
                 ? `🔴 AHORA: ${prog.now}\n⏭️ SIGUIENTE: ${prog.next}\n📡 Enlaces disponibles: ${ch.streams.length}`
@@ -82,8 +92,8 @@ builder.defineMetaHandler(async ({ type, id }) => {
             id: channel.id,
             type: 'tv',
             name: channel.name,
-            poster: channel.poster || 'https://via.placeholder.com/400x225.png?text=TV',
-            logo: channel.poster || '', // Stremio centra el logo automáticamente en la ficha del canal
+            poster: formatLogoUrl(channel.poster),
+            logo: channel.poster || '',
             background: channel.poster || '',
             posterShape: 'landscape',
             genres: [channel.genre],
@@ -103,8 +113,6 @@ builder.defineStreamHandler(async ({ type, id }) => {
 
     for (const item of channel.streams) {
         const rawUrl = item.url.trim();
-
-        // Detecta si empieza por acestream:// o si es directamente un hash hexadecimal de 40 caracteres
         const isAceHash = /^[a-f0-9]{40}$/i.test(rawUrl);
 
         if (rawUrl.startsWith('acestream://') || isAceHash) {
@@ -126,6 +134,47 @@ builder.defineStreamHandler(async ({ type, id }) => {
     return { streams };
 });
 
+// Servidor Express combinado (Addon Stremio + Panel /admin + /refresh)
+const app = express();
+
+// Middleware opcional de contraseña básica para /admin si ADMIN_PASS está configurada en Render
+function checkAdminAuth(req, res, next) {
+    if (!ADMIN_PASS) return next();
+    const auth = req.headers.authorization;
+    if (!auth || !auth.startsWith('Basic ')) {
+        res.set('WWW-Authenticate', 'Basic realm="Admin Panel"');
+        return res.status(401).send('Autenticación requerida');
+    }
+    const creds = Buffer.from(auth.split(' ')[1], 'base64').toString().split(':');
+    if (creds[1] === ADMIN_PASS) return next();
+    res.set('WWW-Authenticate', 'Basic realm="Admin Panel"');
+    return res.status(401).send('Contraseña incorrecta');
+}
+
+app.get('/admin', checkAdminAuth, async (req, res) => {
+    const { channels } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
+    const cleanChannels = channels.map(c => ({
+        name: c.name,
+        tvgId: c.tvgId,
+        poster: c.poster,
+        genre: c.genre,
+        streams: c.streams
+    }));
+    // Escapar </script> por seguridad al incrustar JSON en HTML
+    const safeJson = JSON.stringify(cleanChannels).replace(/</g, '\\u003c');
+    res.send(renderAdminHTML(safeJson));
+});
+
+app.get('/refresh', (req, res) => {
+    clearCache();
+    res.json({ ok: true, message: 'Caché borrada. Los nuevos datos se cargarán en la próxima petición.' });
+});
+
+// Montar las rutas oficiales de Stremio (/manifest.json, /catalog/..., /meta/..., /stream/...)
+app.use('/', getRouter(builder.getInterface()));
+
 const PORT = process.env.PORT || 7000;
-serveHTTP(builder.getInterface(), { port: PORT });
-console.log(`Addon de Stremio corriendo en el puerto ${PORT}`);
+app.listen(PORT, () => {
+    console.log(`Addon de Stremio activo en el puerto ${PORT}`);
+    console.log(`Panel de administración disponible en /admin`);
+});
