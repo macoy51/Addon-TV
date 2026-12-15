@@ -68,7 +68,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             type: 'tv',
             name: ch.name,
             poster: formatLogoUrl(ch.poster),
-            posterShape: 'square',
+            posterShape: 'landscape',
             genres: [ch.genre],
             description: prog
                 ? `🔴 AHORA: ${prog.now}\n⏭️ SIGUIENTE: ${prog.next}\n📡 Enlaces disponibles: ${ch.streams.length}`
@@ -101,7 +101,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
             poster: formatLogoUrl(channel.poster),
             logo: channel.poster || '',
             background: channel.poster || '',
-            posterShape: 'square',
+            posterShape: 'landscape',
             genres: [channel.genre],
             description: description
         }
