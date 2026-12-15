@@ -10,11 +10,16 @@ const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidm
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://127.0.0.1:6878';
 const ADMIN_PASS = process.env.ADMIN_PASS || ''; // Opcional: protege /admin con contraseña
 
+/**
+ * Genera una carátula cuadrada 400x400 con margen amplio para que Nuvio nunca recorte el logo
+ */
 function formatLogoUrl(originalUrl) {
-    if (!originalUrl) return 'https://via.placeholder.com/400x225/141414/FFFFFF?text=TV';
+    if (!originalUrl) return 'https://via.placeholder.com/400x400/141414/FFFFFF?text=TV';
     if (originalUrl.includes('via.placeholder.com')) return originalUrl;
+
     const encoded = encodeURIComponent(originalUrl);
-    return `https://wsrv.nl/?url=${encoded}&w=400&h=225&fit=contain&cbg=141414&pad=30`;
+    // w=400, h=400 (cuadrado), fit=contain (escala sin recortar), cbg=141414 (fondo oscuro), pad=65 (margen amplio)
+    return `https://wsrv.nl/?url=${encoded}&w=400&h=400&fit=contain&cbg=141414&pad=65`;
 }
 
 const manifest = {
@@ -62,7 +67,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             type: 'tv',
             name: ch.name,
             poster: formatLogoUrl(ch.poster),
-            posterShape: 'landscape',
+            posterShape: 'square',
             genres: [ch.genre],
             description: prog
                 ? `🔴 AHORA: ${prog.now}\n⏭️ SIGUIENTE: ${prog.next}\n📡 Enlaces disponibles: ${ch.streams.length}`
@@ -95,7 +100,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
             poster: formatLogoUrl(channel.poster),
             logo: channel.poster || '',
             background: channel.poster || '',
-            posterShape: 'landscape',
+            posterShape: 'square',
             genres: [channel.genre],
             description: description
         }
