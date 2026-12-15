@@ -11,16 +11,16 @@ const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://127.0.0.1:6878'
 const ADMIN_PASS = process.env.ADMIN_PASS || ''; // Opcional: protege /admin con contraseña
 
 /**
- * Genera una imagen 16:9 (640x360) con margen amplio (pad=70)
- * para que el logo quede contenido en el centro aunque Nuvio recorte los bordes
+ * Crea un lienzo 5:4 (500x400) con un margen de seguridad amplio (pad=110)
+ * El logo queda en la "zona segura" central para que Nuvio nunca lo corte ni por los lados ni por arriba/abajo
  */
 function formatLogoUrl(originalUrl) {
-    if (!originalUrl) return 'https://via.placeholder.com/640x360/141414/FFFFFF?text=TV';
+    if (!originalUrl) return 'https://via.placeholder.com/500x400/141414/FFFFFF?text=TV';
     if (originalUrl.includes('via.placeholder.com')) return originalUrl;
 
     const encoded = encodeURIComponent(originalUrl);
-    // w=640, h=360 (16:9), fit=contain, cbg=141414, pad=70 (deja ~40% de margen alrededor)
-    return `https://wsrv.nl/?url=${encoded}&w=640&h=360&fit=contain&cbg=141414&pad=70`;
+    // w=500, h=400 (proporción intermedia 5:4) + pad=110 (margen amplio en los 4 lados)
+    return `https://wsrv.nl/?url=${encoded}&w=500&h=400&fit=contain&cbg=141414&pad=110`;
 }
 
 const manifest = {
