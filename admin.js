@@ -49,29 +49,31 @@ function renderAdminHTML(initialChannelsJson) {
             background: #12141c; color: var(--text); font-size: 0.9rem;
         }
         input:focus { outline: none; border-color: var(--primary); }
-        .logo-preview {
-            width: 100%; height: 110px; background: #141414; border: 1px dashed var(--border);
+       .logo-preview {
+            width: 100%; height: 130px; background: #141414; border: 1px dashed var(--border);
             border-radius: 6px; display: flex; align-items: center; justify-content: center;
-            margin-top: 8px; overflow: hidden;
+            margin-top: 8px; padding: 14px; overflow: hidden;
         }
-        .logo-preview img { max-width: 80%; max-height: 80%; object-fit: contain; }
-        .stream-row {
-            display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 6px; margin-bottom: 8px;
+        .logo-preview img {
+            width: 100%; height: 100%;
+            max-width: 100%; max-height: 100%;
+            object-fit: contain;
+            display: block;
         }
         .channel-card {
             background: #141720; border: 1px solid var(--border); border-radius: 8px;
             padding: 14px; margin-bottom: 12px; display: flex; gap: 14px; align-items: center;
         }
         .channel-thumb {
-            width: 96px; height: 54px; background: #0b0c10; border-radius: 6px;
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 6px;
+            width: 120px; height: 68px; background: #141414; border: 1px solid var(--border);
+            border-radius: 6px; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; padding: 10px; overflow: hidden;
         }
-        .channel-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-        .channel-info { flex: 1; min-width: 0; }
-        .channel-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
-        .badge {
-            display: inline-block; font-size: 0.75rem; background: #262b3d;
-            color: #b4bcd0; padding: 2px 8px; border-radius: 99px; margin-right: 6px;
+        .channel-thumb img {
+            width: 100%; height: 100%;
+            max-width: 100%; max-height: 100%;
+            object-fit: contain;
+            display: block;
         }
         .stream-list-mini { margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
         .stream-list-mini div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
