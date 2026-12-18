@@ -217,14 +217,21 @@ function renderAdminHTML(initialChannelsJson) {
         }
 
         const rows = document.querySelectorAll('#streamsContainer .stream-row');
-        const streams = [];
+        const ACESTREAM_BASE = 'http://51.170.49.175:6878/ace/getstream?id=';
+
         rows.forEach((r, idx) => {
-            const label = r.querySelector('.st-label').value.trim() || \`Opción \${idx + 1}\`;
+            const label = r.querySelector('.st-label').value.trim() || `Opción ${idx + 1}`;
             let url = r.querySelector('.st-url').value.trim();
+
             if (url) {
-                // Si pega solo el hash de 40 caracteres, normalizar a acestream://
+                // Si pegas únicamente el hash de 40 caracteres (ej. 123456...abcdef)
                 if (/^[a-f0-9]{40}$/i.test(url)) {
-                    url = 'acestream://' + url;
+                    url = ACESTREAM_BASE + url;
+                }
+                // Si pegas el enlace con prefijo acestream://
+                else if (url.toLowerCase().startsWith('acestream://')) {
+                    const id = url.replace(/^acestream:\/\//i, '').trim();
+                    url = ACESTREAM_BASE + id;
                 }
                 streams.push({ label, url });
             }
