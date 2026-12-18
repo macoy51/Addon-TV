@@ -235,7 +235,6 @@ function renderAdminHTML(initialChannelsJson) {
                 }
                 streams.push({ label, url });
             }
-        });
 
         if (streams.length === 0) {
             alert('Añade al menos un enlace o ID de AceStream.');
