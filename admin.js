@@ -49,7 +49,7 @@ function renderAdminHTML(initialChannelsJson) {
             background: #12141c; color: var(--text); font-size: 0.9rem;
         }
         input:focus { outline: none; border-color: var(--primary); }
-       .logo-preview {
+        .logo-preview {
             width: 100%; height: 130px; background: #141414; border: 1px dashed var(--border);
             border-radius: 6px; display: flex; align-items: center; justify-content: center;
             margin-top: 8px; padding: 14px; overflow: hidden;
@@ -59,6 +59,9 @@ function renderAdminHTML(initialChannelsJson) {
             max-width: 100%; max-height: 100%;
             object-fit: contain;
             display: block;
+        }
+        .stream-row {
+            display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 6px; margin-bottom: 8px;
         }
         .channel-card {
             background: #141720; border: 1px solid var(--border); border-radius: 8px;
@@ -74,6 +77,12 @@ function renderAdminHTML(initialChannelsJson) {
             max-width: 100%; max-height: 100%;
             object-fit: contain;
             display: block;
+        }
+        .channel-info { flex: 1; min-width: 0; }
+        .channel-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+        .badge {
+            display: inline-block; font-size: 0.75rem; background: #262b3d;
+            color: #b4bcd0; padding: 2px 8px; border-radius: 99px; margin-right: 6px;
         }
         .stream-list-mini { margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
         .stream-list-mini div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -102,7 +111,6 @@ function renderAdminHTML(initialChannelsJson) {
     </header>
 
     <div class="grid">
-        <!-- FORMULARIO -->
         <div class="panel">
             <h2 id="formTitle" style="margin-top:0; font-size:1.1rem;">➕ Añadir / Editar Canal</h2>
             <input type="hidden" id="editIndex" value="-1">
@@ -143,7 +151,6 @@ function renderAdminHTML(initialChannelsJson) {
             </div>
         </div>
 
-        <!-- LISTA DE CANALES -->
         <div class="panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                 <h2 style="margin:0; font-size:1.1rem;">Canales configurados (<span id="count">0</span>)</h2>
@@ -157,19 +164,20 @@ function renderAdminHTML(initialChannelsJson) {
 <div id="toast" class="toast"></div>
 
 <script>
-    let channels = ${initialChannelsJson};
+    var channels = ${initialChannelsJson};
+    var ACESTREAM_BASE = 'http://51.170.49.175:6878/ace/getstream?id=';
 
     function showToast(msg) {
-        const t = document.getElementById('toast');
+        var t = document.getElementById('toast');
         t.textContent = msg;
         t.style.display = 'block';
-        setTimeout(() => { t.style.display = 'none'; }, 3000);
+        setTimeout(function() { t.style.display = 'none'; }, 3000);
     }
 
     function updatePreview() {
-        const url = document.getElementById('chPoster').value.trim();
-        const img = document.getElementById('logoPreviewImg');
-        const ph = document.getElementById('logoPlaceholder');
+        var url = document.getElementById('chPoster').value.trim();
+        var img = document.getElementById('logoPreviewImg');
+        var ph = document.getElementById('logoPlaceholder');
         if (url) {
             img.src = url;
             img.style.display = 'block';
@@ -180,15 +188,16 @@ function renderAdminHTML(initialChannelsJson) {
         }
     }
 
-    function addStreamRow(label = '', url = '') {
-        const container = document.getElementById('streamsContainer');
-        const row = document.createElement('div');
+    function addStreamRow(label, url) {
+        label = label || '';
+        url = url || '';
+        var container = document.getElementById('streamsContainer');
+        var row = document.createElement('div');
         row.className = 'stream-row';
-        row.innerHTML = \`
-            <input type="text" class="st-label" placeholder="Etiqueta (ej: 1080p)" value="\${label.replace(/"/g, '&quot;')}">
-            <input type="text" class="st-url" placeholder="Hash AceStream o URL" value="\${url.replace(/"/g, '&quot;')}">
-            <button type="button" class="danger" onclick="this.parentElement.remove()">✕</button>
-        \`;
+        row.innerHTML =
+            '<input type="text" class="st-label" placeholder="Etiqueta (ej: 1080p)" value="' + label.replace(/"/g, '&quot;') + '">' +
+            '<input type="text" class="st-url" placeholder="Hash AceStream o URL" value="' + url.replace(/"/g, '&quot;') + '">' +
+            '<button type="button" class="danger" onclick="this.parentElement.remove()">✕</button>';
         container.appendChild(row);
     }
 
@@ -205,43 +214,41 @@ function renderAdminHTML(initialChannelsJson) {
     }
 
     function saveChannel() {
-        const name = document.getElementById('chName').value.trim();
-        const tvgId = document.getElementById('chTvgId').value.trim();
-        const genre = document.getElementById('chGenre').value.trim() || 'General';
-        const poster = document.getElementById('chPoster').value.trim();
-        const editIndex = parseInt(document.getElementById('editIndex').value, 10);
+        var name = document.getElementById('chName').value.trim();
+        var tvgId = document.getElementById('chTvgId').value.trim();
+        var genre = document.getElementById('chGenre').value.trim() || 'General';
+        var poster = document.getElementById('chPoster').value.trim();
+        var editIndex = parseInt(document.getElementById('editIndex').value, 10);
 
         if (!name) {
             alert('El nombre del canal es obligatorio.');
             return;
         }
 
-        const rows = document.querySelectorAll('#streamsContainer .stream-row');
-        const ACESTREAM_BASE = 'http://51.170.49.175:6878/ace/getstream?id=';
+        var rows = document.querySelectorAll('#streamsContainer .stream-row');
+        var streams = [];
 
-        rows.forEach((r, idx) => {
-            const label = r.querySelector('.st-label').value.trim() || `Opción ${idx + 1}`;
-            let url = r.querySelector('.st-url').value.trim();
+        rows.forEach(function(r, idx) {
+            var label = r.querySelector('.st-label').value.trim() || ('Opción ' + (idx + 1));
+            var url = r.querySelector('.st-url').value.trim();
 
             if (url) {
-                // Si pegas únicamente el hash de 40 caracteres (ej. 123456...abcdef)
                 if (/^[a-f0-9]{40}$/i.test(url)) {
                     url = ACESTREAM_BASE + url;
-                }
-                // Si pegas el enlace con prefijo acestream://
-                else if (url.toLowerCase().startsWith('acestream://')) {
-                    const id = url.replace(/^acestream:\/\//i, '').trim();
+                } else if (url.toLowerCase().indexOf('acestream://') === 0) {
+                    var id = url.substring(12).trim();
                     url = ACESTREAM_BASE + id;
                 }
-                streams.push({ label, url });
+                streams.push({ label: label, url: url });
             }
+        });
 
         if (streams.length === 0) {
             alert('Añade al menos un enlace o ID de AceStream.');
             return;
         }
 
-        const channelObj = { name, tvgId, poster, genre, streams };
+        var channelObj = { name: name, tvgId: tvgId, poster: poster, genre: genre, streams: streams };
 
         if (editIndex >= 0) {
             channels[editIndex] = channelObj;
@@ -256,7 +263,7 @@ function renderAdminHTML(initialChannelsJson) {
     }
 
     function editChannel(index) {
-        const ch = channels[index];
+        var ch = channels[index];
         document.getElementById('editIndex').value = index;
         document.getElementById('formTitle').textContent = '✏️ Editando: ' + ch.name;
         document.getElementById('chName').value = ch.name || '';
@@ -265,9 +272,9 @@ function renderAdminHTML(initialChannelsJson) {
         document.getElementById('chPoster').value = ch.poster || '';
         updatePreview();
 
-        const container = document.getElementById('streamsContainer');
+        var container = document.getElementById('streamsContainer');
         container.innerHTML = '';
-        (ch.streams || []).forEach(s => addStreamRow(s.label, s.url));
+        (ch.streams || []).forEach(function(s) { addStreamRow(s.label, s.url); });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -279,54 +286,58 @@ function renderAdminHTML(initialChannelsJson) {
     }
 
     function renderList() {
-        const listEl = document.getElementById('channelsList');
-        const query = document.getElementById('searchBox').value.toLowerCase();
+        var listEl = document.getElementById('channelsList');
+        var query = document.getElementById('searchBox').value.toLowerCase();
         document.getElementById('count').textContent = channels.length;
         listEl.innerHTML = '';
 
-        channels.forEach((ch, index) => {
-            if (query && !ch.name.toLowerCase().includes(query) && !(ch.genre || '').toLowerCase().includes(query)) {
+        channels.forEach(function(ch, index) {
+            if (query && ch.name.toLowerCase().indexOf(query) === -1 && (ch.genre || '').toLowerCase().indexOf(query) === -1) {
                 return;
             }
-            const streamsHtml = (ch.streams || []).map(s => \`<div>• <b>\${s.label}:</b> \${s.url}</div>\`).join('');
-            const card = document.createElement('div');
+            var streamsHtml = (ch.streams || []).map(function(s) {
+                return '<div>• <b>' + s.label + ':</b> ' + s.url + '</div>';
+            }).join('');
+
+            var card = document.createElement('div');
             card.className = 'channel-card';
-            card.innerHTML = \`
-                <div class="channel-thumb">
-                    <img src="\${ch.poster || 'https://via.placeholder.com/160x90/141414/FFFFFF?text=TV'}" alt="">
-                </div>
-                <div class="channel-info">
-                    <div class="channel-title">\${ch.name}</div>
-                    <div>
-                        <span class="badge">\${ch.genre || 'General'}</span>
-                        \${ch.tvgId ? \`<span class="badge">EPG: \${ch.tvgId}</span>\` : ''}
-                        <span class="badge">\${ch.streams.length} enlaces</span>
-                    </div>
-                    <div class="stream-list-mini">\${streamsHtml}</div>
-                </div>
-                <div class="card-btns">
-                    <button class="secondary" onclick="editChannel(\${index})">Editar</button>
-                    <button class="danger" onclick="deleteChannel(\${index})">Borrar</button>
-                </div>
-            \`;
+            card.innerHTML =
+                '<div class="channel-thumb">' +
+                    '<img src="' + (ch.poster || 'https://via.placeholder.com/160x90/141414/FFFFFF?text=TV') + '" alt="">' +
+                '</div>' +
+                '<div class="channel-info">' +
+                    '<div class="channel-title">' + ch.name + '</div>' +
+                    '<div>' +
+                        '<span class="badge">' + (ch.genre || 'General') + '</span>' +
+                        (ch.tvgId ? '<span class="badge">EPG: ' + ch.tvgId + '</span>' : '') +
+                        '<span class="badge">' + ch.streams.length + ' enlaces</span>' +
+                    '</div>' +
+                    '<div class="stream-list-mini">' + streamsHtml + '</div>' +
+                '</div>' +
+                '<div class="card-btns">' +
+                    '<button class="secondary" onclick="editChannel(' + index + ')">Editar</button>' +
+                    '<button class="danger" onclick="deleteChannel(' + index + ')">Borrar</button>' +
+                '</div>';
             listEl.appendChild(card);
         });
     }
 
     function getCleanExport() {
-        return JSON.stringify(channels.map(c => ({
-            name: c.name,
-            tvgId: c.tvgId || '',
-            poster: c.poster || '',
-            genre: c.genre || 'General',
-            streams: c.streams
-        })), null, 2);
+        return JSON.stringify(channels.map(function(c) {
+            return {
+                name: c.name,
+                tvgId: c.tvgId || '',
+                poster: c.poster || '',
+                genre: c.genre || 'General',
+                streams: c.streams
+            };
+        }), null, 2);
     }
 
     function downloadJSON() {
-        const blob = new Blob([getCleanExport()], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        var blob = new Blob([getCleanExport()], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
         a.href = url;
         a.download = 'channels.json';
         a.click();
@@ -344,12 +355,12 @@ function renderAdminHTML(initialChannelsJson) {
     }
 
     function handleFile(event) {
-        const file = event.target.files[0];
+        var file = event.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
+        var reader = new FileReader();
         reader.onload = function(e) {
             try {
-                const parsed = JSON.parse(e.target.result);
+                var parsed = JSON.parse(e.target.result);
                 if (Array.isArray(parsed)) {
                     channels = parsed;
                     renderList();
@@ -362,12 +373,12 @@ function renderAdminHTML(initialChannelsJson) {
         reader.readAsText(file);
     }
 
-    async function refreshServerCache() {
-        const res = await fetch('/refresh');
-        if (res.ok) showToast('Caché del servidor actualizada');
+    function refreshServerCache() {
+        fetch('/refresh').then(function(res) {
+            if (res.ok) showToast('Caché del servidor actualizada');
+        });
     }
 
-    // Inicializar
     resetForm();
     renderList();
 </script>
