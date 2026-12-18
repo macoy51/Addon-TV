@@ -8,7 +8,7 @@ const JSON_URL = process.env.JSON_URL || '';
 const M3U_URL = process.env.M3U_URL || '';
 const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'http://51.170.49.175:6878';
-const ADMIN_PASS = process.env.ADMIN_PASS || ''; // Opcional: protege /admin con contraseña
+const ADMIN_PASS = process.env.ADMIN_PASS || 'guijo55'; // Opcional: protege /admin con contraseña
 
 /**
  * Crea un lienzo 5:4 (500x400) con un margen de seguridad amplio (pad=110)
