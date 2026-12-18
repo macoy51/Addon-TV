@@ -346,8 +346,41 @@ function renderAdminHTML(initialChannelsJson) {
     }
 
     function copyJSON() {
-        navigator.clipboard.writeText(getCleanExport());
-        showToast('JSON copiado al portapapeles');
+        var text = getCleanExport();
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function() {
+                showToast('JSON copiado al portapapeles');
+            }).catch(function() {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    function fallbackCopy(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+
+        try {
+            var ok = document.execCommand('copy');
+            if (ok) {
+                showToast('JSON copiado al portapapeles');
+            } else {
+                alert('No se pudo copiar automáticamente. Usa el botón Descargar.');
+            }
+        } catch (err) {
+            alert('No se pudo copiar automáticamente. Usa el botón Descargar.');
+        }
+
+        document.body.removeChild(textarea);
     }
 
     function importFile() {
