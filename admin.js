@@ -302,6 +302,102 @@ function renderAdminHTML(initialChannelsJson) {
             channels.push(channelObj);
             showToast('Canal añadido');
         }
+        var activeHls = null;
+    var activeMpegts = null;
+
+    function checkStream(url, badgeId) {
+        var badge = document.getElementById(badgeId);
+        if (!badge) return;
+
+        badge.className = 'status-dot';
+        badge.textContent = 'Probando...';
+
+        fetch('/admin/check-stream?url=' + encodeURIComponent(url))
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data.online) {
+                    badge.className = 'status-dot status-ok';
+                    badge.textContent = '● Online';
+                } else {
+                    badge.className = 'status-dot status-fail';
+                    badge.textContent = '● Caído';
+                    badge.title = data.error || ('HTTP ' + data.status);
+                }
+            })
+            .catch(function() {
+                badge.className = 'status-dot status-fail';
+                badge.textContent = '● Error';
+            });
+    }
+
+    function destroyPlayers() {
+        var video = document.getElementById('previewVideo');
+        if (activeHls) {
+            activeHls.destroy();
+            activeHls = null;
+        }
+        if (activeMpegts) {
+            activeMpegts.pause();
+            activeMpegts.unload();
+            activeMpegts.detachMediaElement();
+            activeMpegts.destroy();
+            activeMpegts = null;
+        }
+        video.removeAttribute('src');
+        video.load();
+    }
+
+    function openPlayer(url, title) {
+        var modal = document.getElementById('playerModal');
+        var titleEl = document.getElementById('playerTitle');
+        var statusEl = document.getElementById('playerStatus');
+        var video = document.getElementById('previewVideo');
+
+        destroyPlayers();
+        titleEl.textContent = title;
+        statusEl.textContent = 'Conectando con: ' + url;
+        modal.style.display = 'flex';
+
+        var isHls = url.toLowerCase().indexOf('.m3u8') !== -1;
+
+        if (isHls && window.Hls && Hls.isSupported()) {
+            activeHls = new Hls();
+            activeHls.loadSource(url);
+            activeHls.attachMedia(video);
+            activeHls.on(Hls.Events.MANIFEST_PARSED, function() {
+                statusEl.textContent = 'Reproduciendo stream HLS';
+                video.play().catch(function() {});
+            });
+            activeHls.on(Hls.Events.ERROR, function(event, data) {
+                if (data.fatal) {
+                    statusEl.textContent = 'Error HLS: ' + data.details;
+                }
+            });
+        } else if (!isHls && window.mpegts && mpegts.isSupported()) {
+            activeMpegts = mpegts.createPlayer({
+                type: 'mpegts',
+                isLive: true,
+                url: url
+            });
+            activeMpegts.attachMediaElement(video);
+            activeMpegts.load();
+            activeMpegts.on(mpegts.Events.ERROR, function(errType, errDetail) {
+                statusEl.textContent = 'Error de reproducción (' + errType + '): ' + errDetail + '. Asegúrate de usar HTTPS si el panel está en HTTPS.';
+            });
+            statusEl.textContent = 'Cargando stream MPEG-TS / AceStream...';
+            video.play().catch(function() {});
+        } else {
+            video.src = url;
+            video.play().catch(function() {
+                statusEl.textContent = 'El navegador no pudo reproducir este formato directamente.';
+            });
+        }
+    }
+
+    function closePlayer() {
+        destroyPlayers();
+        document.getElementById('playerModal').style.display = 'none';
+    }
 
         resetForm();
         renderList();
