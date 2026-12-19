@@ -165,7 +165,7 @@ function renderAdminHTML(initialChannelsJson) {
 
 <script>
     var channels = ${initialChannelsJson};
-    var ACESTREAM_BASE = 'http://51.170.49.175:6878/ace/getstream?id=';
+    var ACESTREAM_BASE = 'https://mitv-nuvio.duckdns.org:6878/ace/getstream?id=';
 
     function showToast(msg) {
         var t = document.getElementById('toast');
