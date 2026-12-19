@@ -194,7 +194,18 @@ function renderAdminHTML(initialChannelsJson) {
         </div>
     </div>
 </div>
-
+<div id="playerModal" class="player-modal" onclick="if(event.target === this) closePlayer();">
+    <div class="player-box">
+        <div class="player-header">
+            <strong id="playerTitle">Vista previa del canal</strong>
+            <button type="button" class="danger btn-mini" onclick="closePlayer()">✕ Cerrar</button>
+        </div>
+        <div class="player-body">
+            <video id="previewVideo" controls autoplay playsinline></video>
+        </div>
+        <div id="playerStatus" class="player-info">Preparando reproducción...</div>
+    </div>
+</div>
 <div id="toast" class="toast"></div>
 
 <script>
