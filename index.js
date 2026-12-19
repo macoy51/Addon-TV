@@ -171,6 +171,42 @@ app.get('/admin', checkAdminAuth, async (req, res) => {
     res.send(renderAdminHTML(safeJson));
 });
 
+// Comprobador de estado de streams (evita errores CORS y corta la descarga tras leer la cabecera)
+app.get('/admin/check-stream', async (req, res) => {
+    const streamUrl = (req.query.url || '').trim();
+    if (!streamUrl || !/^https?:\/\//i.test(streamUrl)) {
+        return res.status(400).json({ online: false, error: 'URL no válida' });
+    }
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000); // 8 segundos máx.
+
+    try {
+        const response = await fetch(streamUrl, {
+            method: 'GET',
+            signal: controller.signal
+        });
+
+        clearTimeout(timeout);
+        // Cancelamos la descarga del cuerpo para no consumir ancho de banda
+        if (response.body && typeof response.body.cancel === 'function') {
+            await response.body.cancel().catch(() => {});
+        }
+
+        return res.json({
+            online: response.ok,
+            status: response.status,
+            contentType: response.headers.get('content-type') || 'desconocido'
+        });
+    } catch (err) {
+        clearTimeout(timeout);
+        return res.json({
+            online: false,
+            error: err.name === 'AbortError' ? 'Tiempo de espera agotado (sin respuesta)' : err.message
+        });
+    }
+});
+
 app.get('/refresh', (req, res) => {
     clearCache();
     res.json({ ok: true, message: 'Caché borrada. Los nuevos datos se cargarán en la próxima petición.' });
