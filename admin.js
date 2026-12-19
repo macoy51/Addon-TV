@@ -92,7 +92,41 @@ function renderAdminHTML(initialChannelsJson) {
             color: white; padding: 12px 18px; border-radius: 8px; font-weight: 600;
             display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
         }
+        .stream-item {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; padding: 4px 0; border-bottom: 1px solid #1f2330;
+        }
+        .stream-item:last-child { border-bottom: none; }
+        .stream-url-text {
+            flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .stream-tools { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .btn-mini { padding: 3px 8px; font-size: 0.72rem; border-radius: 4px; }
+        .status-dot {
+            font-size: 0.72rem; padding: 2px 6px; border-radius: 4px;
+            background: #262b3d; color: #b4bcd0;
+        }
+        .status-ok { background: rgba(48, 164, 108, 0.2); color: #5dd898; }
+        .status-fail { background: rgba(229, 72, 77, 0.2); color: #ff8b8e; }
+        .player-modal {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
+            display: none; align-items: center; justify-content: center;
+            z-index: 9999; padding: 20px;
+        }
+        .player-box {
+            width: 100%; max-width: 900px; background: var(--card);
+            border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+        }
+        .player-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 16px; border-bottom: 1px solid var(--border);
+        }
+        .player-body { background: #000; position: relative; }
+        .player-body video { width: 100%; max-height: 70vh; display: block; background: #000; }
+        .player-info { padding: 10px 16px; font-size: 0.82rem; color: var(--muted); }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.js"></script>
 </head>
 <body>
 <div class="container">
