@@ -38,5 +38,317 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb"
       }
     ]
+  },
+  {
+    "name": "M+ Liga de Campeones HD",
+    "tvgId": "M+ Liga de Campeones HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "M+ Liga de Campeones HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=0dcdaef919482b61a0b2c5fba7c1d5ae3d29d5c5"
+      }
+    ]
+  },
+  {
+    "name": "LaLiga TV Hypermotion HD",
+    "tvgId": "LaLiga TV Hypermotion HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "LaLiga TV Hypermotion HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c"
+      },
+      {
+        "label": "LaLiga TV Hypermotion (opción 2)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=568ac81baafba91dc9a28a7554a1dd790fdf0c0d"
+      }
+    ]
+  },
+  {
+    "name": "DAZN 1 HD",
+    "tvgId": "DAZN 1 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN 1 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151"
+      }
+    ]
+  },
+  {
+    "name": "DAZN 2 HD",
+    "tvgId": "DAZN 2 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%202.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN 2 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b0eabe0fdd02fdd165896236765a9b753a2ff516"
+      }
+    ]
+  },
+  {
+    "name": "DAZN 3 HD",
+    "tvgId": "DAZN 3 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%203.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN 3 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d641cd0fca0f467b3130754a091e2f4d22e68eb1"
+      }
+    ]
+  },
+  {
+    "name": "DAZN 4 HD",
+    "tvgId": "DAZN 4 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%204.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN 4 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=9ced16b2055c99bf89c26e678e315e1b01d3734c"
+      }
+    ]
+  },
+  {
+    "name": "M+ Vamos HD",
+    "tvgId": "M+ Vamos HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "M+ Vamos HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=476b6f6583517bd75c15c4663bf45fab7c8da9cf"
+      }
+    ]
+  },
+  {
+    "name": "Movistar Plus HD",
+    "tvgId": "Movistar Plus HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Movistar Plus HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=307dc7009b8649338d8325acfe18e4129239404d"
+      }
+    ]
+  },
+  {
+    "name": "DAZN F1 HD",
+    "tvgId": "DAZN F1 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN F1 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=02be332ebead0484a5354fa25e97b6833b8b129e"
+      },
+      {
+        "label": "DAZN F1 HD (opción 2)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=f8b0eae8fda973cf426311541d1668aa592f0a8c"
+      },
+      {
+        "label": "DAZN F1 HD (opción 3)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=20086a76248efe8d5230c15d41c69bae8fa6381c"
+      },
+      {
+        "label": "DAZN F1 HD (opción 4)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=27d11bbeb3026231d52de16b1fac48da7a099247"
+      }
+    ]
+  },
+  {
+    "name": "DAZN MotoGP HD",
+    "tvgId": "DAZN MotoGP HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN MotoGP HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=da0e753297be3820bab96bb472bd9d2a148d10c1"
+      },
+      {
+        "label": "DAZN MotoGP HD (opción 2)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=aaf8f939186264a31449c5e31ebf424965b0369f"
+      },
+      {
+        "label": "DAZN MotoGP HD (opción 3)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=e18b79bce27f6ee8eef9a1fc811bb5f80e4b558c"
+      }
+    ]
+  },
+  {
+    "name": "M+ Deportes HD",
+    "tvgId": "M+ Deportes HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "M+ Deportes HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=ebca4a63ce3bfda7b272964a1acc5227218184a4"
+      },
+      {
+        "label": "M+ Deportes HD (opción 2)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=acb510858f34c3c6fd5f79395b031abd6885c2b3"
+      }
+    ]
+  },
+  {
+    "name": "Eurosport 1 HD",
+    "tvgId": "Eurosport 1 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Eurosport 1 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=0db68ab752b50e6bb257eef22d102c1d29cd92ea"
+      },
+      {
+        "label": "Eurosport 1 HD (opción 2)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=714e14e6d6e27660fd25a75b57b0ac5580fe705d"
+      }
+    ]
+  },
+  {
+    "name": "Eurosport 2 HD",
+    "tvgId": "Eurosport 2 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%202.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Eurosport 2 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=24f940fef7e270b6b3ae5d9dc713a80c8345cfba"
+      },
+      {
+        "label": "Eurosport 2 HD (opción 2)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=dc4ccb9e72550bc72be9360aa7d77e337ad11ecc"
+      }
+    ]
+  },
+  {
+    "name": "DAZN Eleven 1 HD (PT)",
+    "tvgId": "DAZN Eleven 1 HD (PT)",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN Eleven 1 HD (PT)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=36cad67fed5a739757a9db844a551aa845a8d51b"
+      }
+    ]
+  },
+  {
+    "name": "DAZN Eleven 2 HD (PT)",
+    "tvgId": "DAZN Eleven 2 HD (PT)",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%202.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN Eleven 2 HD (PT)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d08013df6e437a1fdf1e0c34f573fdf6a40c7fce"
+      }
+    ]
+  },
+  {
+    "name": "DAZN Eleven 4 HD (PT)",
+    "tvgId": "DAZN Eleven 4 HD (PT)",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%204.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN Eleven 4 HD (PT)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=dae7d1251f069516cc0a9c8f15f6639d2a17df1e"
+      }
+    ]
+  },
+  {
+    "name": "DAZN Eleven 5 HD (PT)",
+    "tvgId": "DAZN Eleven 5 HD (PT)",
+    "poster": "https://tvprofil.com/img/kanali-logo/DAZN_5_PT_logo.png?1796735112",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN Eleven 5 HD (PT)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=4dbe63b44fc4f439f5b634c0d2aa7e0cccad808a"
+      }
+    ]
+  },
+  {
+    "name": "DAZN Eleven 6 HD (PT)",
+    "tvgId": "DAZN Eleven 6 HD (PT)",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/5/53/DAZN_6_2024.svg/revision/latest?cb=20240713210829",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "DAZN Eleven 6 HD (PT)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=50b6d2b5fd59fefb9f4fd2176994d418f2b94a80"
+      }
+    ]
+  },
+  {
+    "name": "Eleven Sports 1 HD (PL)",
+    "tvgId": "Eleven Sports 1 HD (PL)",
+    "poster": "https://tvprofil.com/img/kanali-logo/Eleven_Sports_1_PL_logo.png?1602577920",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Eleven Sports 1 HD (PL)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=14407b00d454cb7dc0d70aa26e8bbc554f457f00"
+      }
+    ]
+  },
+  {
+    "name": "Eleven Sports 2 HD (PL)",
+    "tvgId": "Eleven Sports 2 HD (PL)",
+    "poster": "https://ocdn.eu/ptv2-images/logo-migrated/eleven-sports-2.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Eleven Sports 2 HD (PL)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=54a4a28882d3cae1ca19de5d4b022ebea40351f9"
+      }
+    ]
+  },
+  {
+    "name": "Eleven Sports 3 HD (PL)",
+    "tvgId": "Eleven Sports 3 HD (PL)",
+    "poster": "https://www.mm-eu.tv/wordpress/wp-content/uploads/2019/10/ELEVEN_Channel_3.jpg",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Eleven Sports 3 HD (PL)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b146ee4b6e16c9df58e27bd02ffd6cea840ff212"
+      }
+    ]
+  },
+  {
+    "name": "Eleven Sports 4 HD (PL)",
+    "tvgId": "Eleven Sports 4 HD (PL)",
+    "poster": "https://s1.vcdn.biz/static/f/5713834861/image.jpg",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Eleven Sports 4 HD (PL)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=458a0ddd7d193f6d2750cd14d03a47f47a808e09"
+      }
+    ]
+  },
+  {
+    "name": "Eleven Sports 1 4K (PL)",
+    "tvgId": "Eleven Sports 1 4K (PL)",
+    "poster": "https://net4me.info/wp-content/uploads/2020/07/elevensports1_4k_1-632x221-1.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Eleven Sports 1 4K (PL)",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=7ac2d74ef6df9d15012992d7e0e635a95f58c652"
+      }
+    ]
   }
 ]
