@@ -270,24 +270,12 @@
   {
     "name": "DAZN Eleven 5 HD (PT)",
     "tvgId": "DAZN Eleven 5 HD (PT)",
-    "poster": "https://tvprofil.com/img/kanali-logo/DAZN_5_PT_logo.png?1796735112",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%205.png",
     "genre": "Deportes",
     "streams": [
       {
         "label": "DAZN Eleven 5 HD (PT)",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=4dbe63b44fc4f439f5b634c0d2aa7e0cccad808a"
-      }
-    ]
-  },
-  {
-    "name": "DAZN Eleven 6 HD (PT)",
-    "tvgId": "DAZN Eleven 6 HD (PT)",
-    "poster": "https://static.wikia.nocookie.net/logopedia/images/5/53/DAZN_6_2024.svg/revision/latest?cb=20240713210829",
-    "genre": "Deportes",
-    "streams": [
-      {
-        "label": "DAZN Eleven 6 HD (PT)",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=50b6d2b5fd59fefb9f4fd2176994d418f2b94a80"
       }
     ]
   },
