@@ -5,6 +5,8 @@ function renderAdminHTML(initialChannelsJson) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestor de Canales - Stremio IPTV</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.js"></script>
     <style>
         :root {
             --bg: #0f1117;
@@ -85,13 +87,6 @@ function renderAdminHTML(initialChannelsJson) {
             color: #b4bcd0; padding: 2px 8px; border-radius: 99px; margin-right: 6px;
         }
         .stream-list-mini { margin-top: 8px; font-size: 0.8rem; color: var(--muted); }
-        .stream-list-mini div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .card-btns { display: flex; flex-direction: column; gap: 6px; }
-        .toast {
-            position: fixed; bottom: 20px; right: 20px; background: var(--success);
-            color: white; padding: 12px 18px; border-radius: 8px; font-weight: 600;
-            display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-        }
         .stream-item {
             display: flex; align-items: center; justify-content: space-between;
             gap: 8px; padding: 4px 0; border-bottom: 1px solid #1f2330;
@@ -108,6 +103,12 @@ function renderAdminHTML(initialChannelsJson) {
         }
         .status-ok { background: rgba(48, 164, 108, 0.2); color: #5dd898; }
         .status-fail { background: rgba(229, 72, 77, 0.2); color: #ff8b8e; }
+        .card-btns { display: flex; flex-direction: column; gap: 6px; }
+        .toast {
+            position: fixed; bottom: 20px; right: 20px; background: var(--success);
+            color: white; padding: 12px 18px; border-radius: 8px; font-weight: 600;
+            display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.4); z-index: 10000;
+        }
         .player-modal {
             position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
             display: none; align-items: center; justify-content: center;
@@ -125,8 +126,6 @@ function renderAdminHTML(initialChannelsJson) {
         .player-body video { width: 100%; max-height: 70vh; display: block; background: #000; }
         .player-info { padding: 10px 16px; font-size: 0.82rem; color: var(--muted); }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.js"></script>
 </head>
 <body>
 <div class="container">
@@ -136,11 +135,11 @@ function renderAdminHTML(initialChannelsJson) {
             <small style="color: var(--muted)">Edita tus canales, agrupa IDs de AceStream y descarga tu channels.json</small>
         </div>
         <div class="actions">
-            <button class="secondary" onclick="importFile()">📂 Importar JSON</button>
+            <button type="button" class="secondary" onclick="importFile()">📂 Importar JSON</button>
             <input type="file" id="fileInput" accept=".json" style="display:none" onchange="handleFile(event)">
-            <button class="secondary" onclick="copyJSON()">📋 Copiar JSON</button>
-            <button class="success" onclick="downloadJSON()">⬇️ Descargar channels.json</button>
-            <button class="secondary" onclick="refreshServerCache()">🔄 Refrescar Caché</button>
+            <button type="button" class="secondary" onclick="copyJSON()">📋 Copiar JSON</button>
+            <button type="button" class="success" onclick="downloadJSON()">⬇️ Descargar channels.json</button>
+            <button type="button" class="secondary" onclick="refreshServerCache()">🔄 Refrescar Caché</button>
         </div>
     </header>
 
@@ -180,7 +179,7 @@ function renderAdminHTML(initialChannelsJson) {
             </div>
 
             <div style="display:flex; gap:8px; margin-top:16px;">
-                <button style="flex:1" onclick="saveChannel()">💾 Guardar Canal</button>
+                <button type="button" style="flex:1" onclick="saveChannel()">💾 Guardar Canal</button>
                 <button type="button" class="secondary" onclick="resetForm()">Cancelar</button>
             </div>
         </div>
@@ -194,6 +193,7 @@ function renderAdminHTML(initialChannelsJson) {
         </div>
     </div>
 </div>
+
 <div id="playerModal" class="player-modal" onclick="if(event.target === this) closePlayer();">
     <div class="player-box">
         <div class="player-header">
@@ -206,11 +206,14 @@ function renderAdminHTML(initialChannelsJson) {
         <div id="playerStatus" class="player-info">Preparando reproducción...</div>
     </div>
 </div>
+
 <div id="toast" class="toast"></div>
 
 <script>
     var channels = ${initialChannelsJson};
-    var ACESTREAM_BASE = 'https://mitv-nuvio.duckdns.org:6878/ace/getstream?id=';
+    var ACESTREAM_BASE = 'https://mitv-nuvio.duckdns.org/ace/getstream?id=';
+    var activeHls = null;
+    var activeMpegts = null;
 
     function showToast(msg) {
         var t = document.getElementById('toast');
@@ -302,102 +305,6 @@ function renderAdminHTML(initialChannelsJson) {
             channels.push(channelObj);
             showToast('Canal añadido');
         }
-        var activeHls = null;
-    var activeMpegts = null;
-
-    function checkStream(url, badgeId) {
-        var badge = document.getElementById(badgeId);
-        if (!badge) return;
-
-        badge.className = 'status-dot';
-        badge.textContent = 'Probando...';
-
-        fetch('/admin/check-stream?url=' + encodeURIComponent(url))
-            .then(function(res) { return res.json(); })
-            .then(function(data) {
-                if (data.online) {
-                    badge.className = 'status-dot status-ok';
-                    badge.textContent = '● Online';
-                } else {
-                    badge.className = 'status-dot status-fail';
-                    badge.textContent = '● Caído';
-                    badge.title = data.error || ('HTTP ' + data.status);
-                }
-            })
-            .catch(function() {
-                badge.className = 'status-dot status-fail';
-                badge.textContent = '● Error';
-            });
-    }
-
-    function destroyPlayers() {
-        var video = document.getElementById('previewVideo');
-        if (activeHls) {
-            activeHls.destroy();
-            activeHls = null;
-        }
-        if (activeMpegts) {
-            activeMpegts.pause();
-            activeMpegts.unload();
-            activeMpegts.detachMediaElement();
-            activeMpegts.destroy();
-            activeMpegts = null;
-        }
-        video.removeAttribute('src');
-        video.load();
-    }
-
-    function openPlayer(url, title) {
-        var modal = document.getElementById('playerModal');
-        var titleEl = document.getElementById('playerTitle');
-        var statusEl = document.getElementById('playerStatus');
-        var video = document.getElementById('previewVideo');
-
-        destroyPlayers();
-        titleEl.textContent = title;
-        statusEl.textContent = 'Conectando con: ' + url;
-        modal.style.display = 'flex';
-
-        var isHls = url.toLowerCase().indexOf('.m3u8') !== -1;
-
-        if (isHls && window.Hls && Hls.isSupported()) {
-            activeHls = new Hls();
-            activeHls.loadSource(url);
-            activeHls.attachMedia(video);
-            activeHls.on(Hls.Events.MANIFEST_PARSED, function() {
-                statusEl.textContent = 'Reproduciendo stream HLS';
-                video.play().catch(function() {});
-            });
-            activeHls.on(Hls.Events.ERROR, function(event, data) {
-                if (data.fatal) {
-                    statusEl.textContent = 'Error HLS: ' + data.details;
-                }
-            });
-        } else if (!isHls && window.mpegts && mpegts.isSupported()) {
-            activeMpegts = mpegts.createPlayer({
-                type: 'mpegts',
-                isLive: true,
-                url: url
-            });
-            activeMpegts.attachMediaElement(video);
-            activeMpegts.load();
-            activeMpegts.on(mpegts.Events.ERROR, function(errType, errDetail) {
-                statusEl.textContent = 'Error de reproducción (' + errType + '): ' + errDetail + '. Asegúrate de usar HTTPS si el panel está en HTTPS.';
-            });
-            statusEl.textContent = 'Cargando stream MPEG-TS / AceStream...';
-            video.play().catch(function() {});
-        } else {
-            video.src = url;
-            video.play().catch(function() {
-                statusEl.textContent = 'El navegador no pudo reproducir este formato directamente.';
-            });
-        }
-    }
-
-    function closePlayer() {
-        destroyPlayers();
-        document.getElementById('playerModal').style.display = 'none';
-    }
 
         resetForm();
         renderList();
@@ -438,14 +345,12 @@ function renderAdminHTML(initialChannelsJson) {
             }
             var streamsHtml = (ch.streams || []).map(function(s, sIdx) {
                 var safeId = 'st_' + index + '_' + sIdx;
-                var escapedUrl = (s.url || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-                var escapedTitle = (ch.name + ' - ' + s.label).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                 return '<div class="stream-item">' +
                     '<div class="stream-url-text">• <b>' + s.label + ':</b> ' + s.url + '</div>' +
                     '<div class="stream-tools">' +
                         '<span id="' + safeId + '" class="status-dot">Sin probar</span>' +
-                        '<button type="button" class="secondary btn-mini" onclick="checkStream(\'' + escapedUrl + '\', \'' + safeId + '\')">Probar</button>' +
-                        '<button type="button" class="btn-mini" onclick="openPlayer(\'' + escapedUrl + '\', \'' + escapedTitle + '\')">▶ Ver</button>' +
+                        '<button type="button" class="secondary btn-mini" onclick="checkStreamByIdx(' + index + ', ' + sIdx + ')">Probar</button>' +
+                        '<button type="button" class="btn-mini" onclick="openPlayerByIdx(' + index + ', ' + sIdx + ')">▶ Ver</button>' +
                     '</div>' +
                 '</div>';
             }).join('');
@@ -466,11 +371,114 @@ function renderAdminHTML(initialChannelsJson) {
                     '<div class="stream-list-mini">' + streamsHtml + '</div>' +
                 '</div>' +
                 '<div class="card-btns">' +
-                    '<button class="secondary" onclick="editChannel(' + index + ')">Editar</button>' +
-                    '<button class="danger" onclick="deleteChannel(' + index + ')">Borrar</button>' +
+                    '<button type="button" class="secondary" onclick="editChannel(' + index + ')">Editar</button>' +
+                    '<button type="button" class="danger" onclick="deleteChannel(' + index + ')">Borrar</button>' +
                 '</div>';
             listEl.appendChild(card);
         });
+    }
+
+    function checkStreamByIdx(chIndex, stIndex) {
+        var ch = channels[chIndex];
+        if (!ch || !ch.streams || !ch.streams[stIndex]) return;
+        var url = ch.streams[stIndex].url;
+        var badge = document.getElementById('st_' + chIndex + '_' + stIndex);
+        if (!badge) return;
+
+        badge.className = 'status-dot';
+        badge.textContent = 'Probando...';
+
+        fetch('/admin/check-stream?url=' + encodeURIComponent(url))
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data.online) {
+                    badge.className = 'status-dot status-ok';
+                    badge.textContent = '● Online';
+                } else {
+                    badge.className = 'status-dot status-fail';
+                    badge.textContent = '● Caído';
+                    badge.title = data.error || ('HTTP ' + data.status);
+                }
+            })
+            .catch(function() {
+                badge.className = 'status-dot status-fail';
+                badge.textContent = '● Error';
+            });
+    }
+
+    function destroyPlayers() {
+        var video = document.getElementById('previewVideo');
+        if (activeHls) {
+            activeHls.destroy();
+            activeHls = null;
+        }
+        if (activeMpegts) {
+            activeMpegts.pause();
+            activeMpegts.unload();
+            activeMpegts.detachMediaElement();
+            activeMpegts.destroy();
+            activeMpegts = null;
+        }
+        video.removeAttribute('src');
+        video.load();
+    }
+
+    function openPlayerByIdx(chIndex, stIndex) {
+        var ch = channels[chIndex];
+        if (!ch || !ch.streams || !ch.streams[stIndex]) return;
+        var s = ch.streams[stIndex];
+        var url = s.url;
+        var title = ch.name + ' - ' + s.label;
+
+        var modal = document.getElementById('playerModal');
+        var titleEl = document.getElementById('playerTitle');
+        var statusEl = document.getElementById('playerStatus');
+        var video = document.getElementById('previewVideo');
+
+        destroyPlayers();
+        titleEl.textContent = title;
+        statusEl.textContent = 'Conectando con: ' + url;
+        modal.style.display = 'flex';
+
+        var isHls = url.toLowerCase().indexOf('.m3u8') !== -1;
+
+        if (isHls && window.Hls && Hls.isSupported()) {
+            activeHls = new Hls();
+            activeHls.loadSource(url);
+            activeHls.attachMedia(video);
+            activeHls.on(Hls.Events.MANIFEST_PARSED, function() {
+                statusEl.textContent = 'Reproduciendo stream HLS';
+                video.play().catch(function() {});
+            });
+            activeHls.on(Hls.Events.ERROR, function(event, data) {
+                if (data.fatal) {
+                    statusEl.textContent = 'Error HLS: ' + data.details;
+                }
+            });
+        } else if (!isHls && window.mpegts && mpegts.isSupported()) {
+            activeMpegts = mpegts.createPlayer({
+                type: 'mpegts',
+                isLive: true,
+                url: url
+            });
+            activeMpegts.attachMediaElement(video);
+            activeMpegts.load();
+            activeMpegts.on(mpegts.Events.ERROR, function(errType, errDetail) {
+                statusEl.textContent = 'Error de reproducción (' + errType + '): ' + errDetail;
+            });
+            statusEl.textContent = 'Cargando stream MPEG-TS / AceStream...';
+            video.play().catch(function() {});
+        } else {
+            video.src = url;
+            video.play().catch(function() {
+                statusEl.textContent = 'El navegador no pudo reproducir este formato directamente.';
+            });
+        }
+    }
+
+    function closePlayer() {
+        destroyPlayers();
+        document.getElementById('playerModal').style.display = 'none';
     }
 
     function getCleanExport() {
@@ -498,7 +506,6 @@ function renderAdminHTML(initialChannelsJson) {
 
     function copyJSON() {
         var text = getCleanExport();
-
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(text).then(function() {
                 showToast('JSON copiado al portapapeles');
@@ -519,7 +526,6 @@ function renderAdminHTML(initialChannelsJson) {
         document.body.appendChild(textarea);
         textarea.focus();
         textarea.select();
-
         try {
             var ok = document.execCommand('copy');
             if (ok) {
@@ -530,7 +536,6 @@ function renderAdminHTML(initialChannelsJson) {
         } catch (err) {
             alert('No se pudo copiar automáticamente. Usa el botón Descargar.');
         }
-
         document.body.removeChild(textarea);
     }
 
