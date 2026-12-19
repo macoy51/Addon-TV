@@ -340,8 +340,18 @@ function renderAdminHTML(initialChannelsJson) {
             if (query && ch.name.toLowerCase().indexOf(query) === -1 && (ch.genre || '').toLowerCase().indexOf(query) === -1) {
                 return;
             }
-            var streamsHtml = (ch.streams || []).map(function(s) {
-                return '<div>• <b>' + s.label + ':</b> ' + s.url + '</div>';
+            var streamsHtml = (ch.streams || []).map(function(s, sIdx) {
+                var safeId = 'st_' + index + '_' + sIdx;
+                var escapedUrl = (s.url || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                var escapedTitle = (ch.name + ' - ' + s.label).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return '<div class="stream-item">' +
+                    '<div class="stream-url-text">• <b>' + s.label + ':</b> ' + s.url + '</div>' +
+                    '<div class="stream-tools">' +
+                        '<span id="' + safeId + '" class="status-dot">Sin probar</span>' +
+                        '<button type="button" class="secondary btn-mini" onclick="checkStream(\'' + escapedUrl + '\', \'' + safeId + '\')">Probar</button>' +
+                        '<button type="button" class="btn-mini" onclick="openPlayer(\'' + escapedUrl + '\', \'' + escapedTitle + '\')">▶ Ver</button>' +
+                    '</div>' +
+                '</div>';
             }).join('');
 
             var card = document.createElement('div');
