@@ -38,11 +38,6 @@ const manifest = {
         name: 'TV',
         extra: [{ name: 'genre', options: ['General', 'Deportes', 'Cine', 'Nacionales'] }]
     },
-    {
-        type: 'tv',
-        id: 'deportes_directo', // Nuevo catálogo independiente
-        name: '⚽ Deportes en Directo'
-    }
 ]
 };
 
