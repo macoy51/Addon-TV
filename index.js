@@ -32,16 +32,18 @@ const manifest = {
     types: ['tv'],
     idPrefixes: ['iptv_'],
     catalogs: [
-        {
-            type: 'tv',
-            id: 'iptv_catalog',
-            name: 'Canales TV',
-            extra: [
-                { name: 'genre', isRequired: false },
-                { name: 'search', isRequired: false }
-            ]
-        }
-    ]
+    {
+        type: 'tv',
+        id: 'todos_canales', // El catálogo que ya tienes
+        name: 'TV',
+        extra: [{ name: 'genre', options: ['General', 'Deportes', 'Cine', 'Nacionales'] }]
+    },
+    {
+        type: 'tv',
+        id: 'deportes_directo', // Nuevo catálogo independiente
+        name: '⚽ Deportes en Directo'
+    }
+]
 };
 
 const builder = new addonBuilder(manifest);
