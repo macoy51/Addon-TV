@@ -6,12 +6,28 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "M+ LaLiga HD",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7"
       },
       {
-        "label": "M+ LaLiga HD (opción 2)",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98"
+        "label": "Opción 2",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b91951d96a8365cb27a6820f40987a381d409497"
+      },
+      {
+        "label": "Opción 3",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=2a5128d0fda82161ceb5c5ac76a7ff8f6eaf3a46"
+      },
+      {
+        "label": "Opción 4",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d303159b5547a464ed870d881a37c90fac96d764"
+      },
+      {
+        "label": "Opción 5",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=f660e3a54a5430377416880af26cb820c806a030"
+      },
+      {
+        "label": "Opción 6",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=bd49245aabf870196425d318f2df3a08ab1fee95"
       }
     ]
   },
@@ -127,7 +143,11 @@
     "streams": [
       {
         "label": "Movistar Plus HD",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b36a85f184021ab4d81a48d205892eca3ae10431"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=ad0e71b61c642f5586edaac5310f73243b28874e"
+      },
+      {
+        "label": "Opción 2",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=e21fad511c4de5bbb07f0e16fda7d3841f5d9c63"
       }
     ]
   },
