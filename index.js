@@ -60,7 +60,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
 
     const metas = filtered.map(ch => {
         const prog = getCurrentProgram(epg, ch.tvgId);
-        const titleText = (prog && prog.now) ? `${ch.name} — ${prog.now}` : ch.name;
+        const titleText = (prog && prog.now) ? `${ch.name} - ${prog.now}` : ch.name;
 
         return {
             id: ch.id,
