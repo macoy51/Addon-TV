@@ -44,7 +44,7 @@ const manifest = {
 const builder = new addonBuilder(manifest);
 
 builder.defineCatalogHandler(async ({ type, id, extra }) => {
-    if (type !== 'tv' || id !== 'iptv_catalog') return { metas: [] };
+    if (type !== 'tv' || id !== 'todos_canales') return { metas: [] };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
     let filtered = channels;
