@@ -215,15 +215,15 @@ app.get('/playlist.m3u', async (req, res) => {
         });
 
         const baseUrl = 'https://mitv-nuvio.duckdns.org';
-        let m3u = `#EXTM3U x-tvg-url="${EPG_URL || ''}"\n\n`;
+        let m3u = `#EXTM3U\n`;
 
         channels.forEach(ch => {
             const logo = ch.poster || '';
             const group = ch.genre || 'General';
-            const tvgId = ch.tvgId || '';
+            const tvgId = ch.tvgId || ch.name || '';
+            const name = ch.name || '';
 
-            // Recorre los streams del canal (o solo el primero si prefieres 1 por canal)
-            (ch.streams || []).forEach((s, idx) => {
+            (ch.streams || []).forEach(s => {
                 const rawUrl = (typeof s === 'string' ? s : s.url || '').trim();
                 if (!rawUrl) return;
 
@@ -237,13 +237,19 @@ app.get('/playlist.m3u', async (req, res) => {
                     streamUrl = `${baseUrl}/ace/getstream?id=${rawUrl}`;
                 }
 
-                // Si un canal tiene varios enlaces, añade etiqueta [1], [2]...
-                const label = ch.streams.length > 1 ? `${ch.name} [${idx + 1}]` : ch.name;
-
-                m3u += `#EXTINF:-1 tvg-id="${tvgId}" tvg-name="${ch.name}" tvg-logo="${logo}" group-title="${group}",${label}\n`;
+                m3u += `#EXTINF:-1 tvg-logo="${logo}" group-title="${group}" tvg-id="${tvgId}" ,${name}\n`;
                 m3u += `${streamUrl}\n`;
             });
         });
+
+        res.setHeader('Content-Type', 'audio/x-mpegurl; charset=utf-8');
+        res.setHeader('Content-Disposition', 'attachment; filename="playlist.m3u"');
+        res.send(m3u);
+    } catch (err) {
+        console.error('Error generando M3U:', err);
+        res.status(500).send('Error generando la lista M3U');
+    }
+});
 
         res.setHeader('Content-Type', 'audio/x-mpegurl; charset=utf-8');
         res.setHeader('Content-Disposition', 'attachment; filename="playlist.m3u"');
