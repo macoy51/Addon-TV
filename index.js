@@ -206,6 +206,54 @@ app.get('/admin/check-stream', async (req, res) => {
     }
 });
 
+app.get('/playlist.m3u', async (req, res) => {
+    try {
+        const { channels } = await getIPTVData({
+            jsonUrl: JSON_URL,
+            m3uUrl: M3U_URL,
+            epgUrl: EPG_URL
+        });
+
+        const baseUrl = 'https://mitv-nuvio.duckdns.org';
+        let m3u = `#EXTM3U x-tvg-url="${EPG_URL || ''}"\n\n`;
+
+        channels.forEach(ch => {
+            const logo = ch.poster || '';
+            const group = ch.genre || 'General';
+            const tvgId = ch.tvgId || '';
+
+            // Recorre los streams del canal (o solo el primero si prefieres 1 por canal)
+            (ch.streams || []).forEach((s, idx) => {
+                const rawUrl = (typeof s === 'string' ? s : s.url || '').trim();
+                if (!rawUrl) return;
+
+                let streamUrl = rawUrl;
+                const isAceHash = /^[a-f0-9]{40}$/i.test(rawUrl);
+
+                if (rawUrl.startsWith('acestream://')) {
+                    const hash = rawUrl.replace('acestream://', '').trim();
+                    streamUrl = `${baseUrl}/ace/getstream?id=${hash}`;
+                } else if (isAceHash) {
+                    streamUrl = `${baseUrl}/ace/getstream?id=${rawUrl}`;
+                }
+
+                // Si un canal tiene varios enlaces, añade etiqueta [1], [2]...
+                const label = ch.streams.length > 1 ? `${ch.name} [${idx + 1}]` : ch.name;
+
+                m3u += `#EXTINF:-1 tvg-id="${tvgId}" tvg-name="${ch.name}" tvg-logo="${logo}" group-title="${group}",${label}\n`;
+                m3u += `${streamUrl}\n`;
+            });
+        });
+
+        res.setHeader('Content-Type', 'audio/x-mpegurl; charset=utf-8');
+        res.setHeader('Content-Disposition', 'attachment; filename="playlist.m3u"');
+        res.send(m3u);
+    } catch (err) {
+        console.error('Error generando M3U:', err);
+        res.status(500).send('Error generando la lista M3U');
+    }
+});
+
 app.get('/refresh', (req, res) => {
     clearCache();
     res.json({ ok: true, message: 'Caché borrada. Los nuevos datos se cargarán en la próxima petición.' });
