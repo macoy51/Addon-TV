@@ -139,7 +139,7 @@ function renderAdminHTML(initialChannelsJson) {
             <input type="file" id="fileInput" accept=".json" style="display:none" onchange="handleFile(event)">
             <button type="button" class="secondary" onclick="copyJSON()">📋 Copiar JSON</button>
             <button type="button" class="success" onclick="downloadJSON()">⬇️ Descargar Channels JSON</button>
-            <a href="/playlist.m3u?download=1" download="playlist.m3u" class="btn" style="text-decoration:none;">⬇️ Descargar M3U</a>
+            <button type="button" class="success" onclick=""playlist.m3u()"⬇️ Descargar M3U</button>
             <button type="button" onclick="copyM3UContent(this)">📋 Copiar M3U</button>
 
 <script>
