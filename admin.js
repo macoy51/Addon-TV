@@ -521,40 +521,50 @@ function renderAdminHTML(initialChannelsJson) {
         }
     }
 
-    async function getM3UText() {
-    const res = await fetch('/playlist.m3u');
-    if (!res.ok) throw new Error('Error generando M3U');
-    return await res.text();
-    }
-
-    async function copyM3U() {
-        try {
-            const text = await getM3UText();
-            await navigator.clipboard.writeText(text);
-            alert('✅ Lista M3U copiada al portapapeles');
-        } catch (err) {
+    function copyM3U() {
+    fetch('/playlist.m3u')
+        .then(function(res) {
+            if (!res.ok) throw new Error('Error generando M3U');
+            return res.text();
+        })
+        .then(function(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showToast('M3U copiado al portapapeles');
+                }).catch(function() {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        })
+        .catch(function(err) {
             console.error(err);
-            alert('❌ Error al copiar la lista M3U');
-        }
+            showToast('Error al copiar la lista M3U');
+        });
     }
 
-    async function downloadM3U() {
-        try {
-            const text = await getM3UText();
-            const blob = new Blob([text], { type: 'audio/x-mpegurl;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
+    function downloadM3U() {
+    fetch('/playlist.m3u')
+        .then(function(res) {
+            if (!res.ok) throw new Error('Error generando M3U');
+            return res.text();
+        })
+        .then(function(text) {
+            var blob = new Blob([text], { type: 'audio/x-mpegurl;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
             a.href = url;
             a.download = 'playlist.m3u';
-            document.body.appendChild(a);
             a.click();
-            a.remove();
             URL.revokeObjectURL(url);
-        } catch (err) {
+            showToast('Archivo playlist.m3u descargado');
+        })
+        .catch(function(err) {
             console.error(err);
-            alert('❌ Error al descargar la lista M3U');
-        }
-    }
+            showToast('Error al descargar playlist.m3u');
+        });
+    }    
 
     function fallbackCopy(text) {
         var textarea = document.createElement('textarea');
