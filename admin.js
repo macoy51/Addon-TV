@@ -138,7 +138,7 @@ function renderAdminHTML(initialChannelsJson) {
             <button type="button" class="secondary" onclick="importFile()">📂 Importar JSON</button>
             <input type="file" id="fileInput" accept=".json" style="display:none" onchange="handleFile(event)">
             <button type="button" class="secondary" onclick="copyJSON()">📋 Copiar JSON</button>
-            <button type="button" class="success" onclick="downloadJSON()">⬇️ Descargar channels.json</button>
+            <button type="button" class="success" onclick="downloadJSON()">⬇️ Descargar Channels JSON</button>
             <button type="button" onclick="navigator.clipboard.writeText(window.location.origin + '/playlist.m3u'); alert('URL de la lista M3U copiada');">📋 Copiar URL M3U</button>
             <button type="button" class="success" onclick=navigator.clipboard.writeText(window.location.origin + '/playlist.m3u')">⬇️ Descargar M3U</button>
             <button type="button" class="secondary" onclick="refreshServerCache()">🔄 Refrescar Caché</button>
