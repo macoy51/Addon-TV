@@ -251,15 +251,6 @@ app.get('/playlist.m3u', async (req, res) => {
     }
 });
 
-        res.setHeader('Content-Type', 'audio/x-mpegurl; charset=utf-8');
-        res.setHeader('Content-Disposition', 'attachment; filename="playlist.m3u"');
-        res.send(m3u);
-    } catch (err) {
-        console.error('Error generando M3U:', err);
-        res.status(500).send('Error generando la lista M3U');
-    }
-});
-
 app.get('/refresh', (req, res) => {
     clearCache();
     res.json({ ok: true, message: 'Caché borrada. Los nuevos datos se cargarán en la próxima petición.' });
