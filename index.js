@@ -215,7 +215,10 @@ app.get('/playlist.m3u', async (req, res) => {
         });
 
         const baseUrl = 'https://mitv-nuvio.duckdns.org';
-        let m3u = `#EXTM3U\n`;
+        const epgHeaderUrl = 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
+        
+        // Cabecera exacta con salto de línea en blanco debajo
+        let m3u = `#EXTM3U url-tvg="${epgHeaderUrl}" \n\n`;
 
         channels.forEach(ch => {
             const logo = ch.poster || '';
@@ -242,8 +245,13 @@ app.get('/playlist.m3u', async (req, res) => {
             });
         });
 
-        res.setHeader('Content-Type', 'audio/x-mpegurl; charset=utf-8');
-        res.setHeader('Content-Disposition', 'attachment; filename="playlist.m3u"');
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        
+        // Solo fuerza descarga de archivo si se pide con ?download=1
+        if (req.query.download === '1') {
+            res.setHeader('Content-Disposition', 'attachment; filename="playlist.m3u"');
+        }
+
         res.send(m3u);
     } catch (err) {
         console.error('Error generando M3U:', err);
