@@ -521,6 +521,41 @@ function renderAdminHTML(initialChannelsJson) {
         }
     }
 
+    async function getM3UText() {
+    const res = await fetch('/playlist.m3u');
+    if (!res.ok) throw new Error('Error generando M3U');
+    return await res.text();
+    }
+
+    async function copyM3U() {
+        try {
+            const text = await getM3UText();
+            await navigator.clipboard.writeText(text);
+            alert('✅ Lista M3U copiada al portapapeles');
+        } catch (err) {
+            console.error(err);
+            alert('❌ Error al copiar la lista M3U');
+        }
+    }
+
+    async function downloadM3U() {
+        try {
+            const text = await getM3UText();
+            const blob = new Blob([text], { type: 'audio/x-mpegurl;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'playlist.m3u';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        } catch (err) {
+            console.error(err);
+            alert('❌ Error al descargar la lista M3U');
+        }
+    }
+
     function fallbackCopy(text) {
         var textarea = document.createElement('textarea');
         textarea.value = text;
@@ -564,42 +599,6 @@ function renderAdminHTML(initialChannelsJson) {
             }
         };
         reader.readAsText(file);
-    }
-    
-    async function getM3UText() {
-        const res = await fetch('/playlist.m3u');
-        if (!res.ok) throw new Error('Error generando M3U');
-        return await res.text();
-    }
-
-    async function copyM3U(btn) {
-        try {
-            const text = await getM3UText();
-            await navigator.clipboard.writeText(text);
-            // Aquí puedes llamar a tu misma función de aviso/toast que usa copiar JSON
-            const prev = btn.textContent;
-            btn.textContent = '¡Copiado!';
-            setTimeout(() => { btn.textContent = prev; }, 2000);
-        } catch (err) {
-            alert('Error al copiar la lista M3U');
-        }
-    }
-
-    async function downloadM3U() {
-        try {
-            const text = await getM3UText();
-            const blob = new Blob([text], { type: 'audio/x-mpegurl;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'playlist.m3u';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-        } catch (err) {
-            alert('Error al descargar la lista M3U');
-        }
     }
     
     function refreshServerCache() {
