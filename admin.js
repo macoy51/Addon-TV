@@ -140,7 +140,8 @@ function renderAdminHTML(initialChannelsJson) {
             <button type="button" class="secondary" onclick="copyJSON()">📋 Copiar JSON</button>
             <button type="button" class="success" onclick="downloadJSON()">⬇️ Descargar Channels JSON</button>
             <a href="/playlist.m3u?download=1" download="playlist.m3u" class="btn" style="text-decoration:none;">⬇️ Descargar M3U</a>
-            <button type="button" onclick="copyM3UContent(this)">📋 Copiar M3U</button>
+            <button type="button" class="secondary" onclick="copyM3U(this)">📋 Copiar M3U</button>
+            <button type="button" class="secondary" onclick="refreshServerCache()">🔄 Refrescar Caché</button>
 
 <script>
 async function copyM3UContent(btn) {
@@ -161,7 +162,7 @@ async function copyM3UContent(btn) {
     }
 }
 </script>
-            <button type="button" class="secondary" onclick="refreshServerCache()">🔄 Refrescar Caché</button>
+            
         </div>
     </header>
 
