@@ -262,7 +262,7 @@ function renderAdminHTML(initialChannelsJson) {
         document.getElementById('chGenre').value = '';
         document.getElementById('chPoster').value = '';
         document.getElementById('streamsContainer').innerHTML = '';
-        addStreamRow('FHD 1080p', '');
+        addStreamRow('', '');
         updatePreview();
     }
 
