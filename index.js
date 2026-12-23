@@ -167,7 +167,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
                 description: `📂 ${genreName} · ${catChannels.length} canales disponibles`,
                 videos
             }
-        };
+        }
 });
 
 builder.defineStreamHandler(async ({ type, id }) => {
