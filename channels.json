@@ -325,7 +325,7 @@
   },
   {
     "name": "DAZN Eleven 1 HD (PT)",
-    "tvgId": "DAZN Eleven 1 HD (PT)",
+    "tvgId": "PT | DAZN 1",
     "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png",
     "genre": "Deportes",
     "streams": [
@@ -337,7 +337,7 @@
   },
   {
     "name": "DAZN Eleven 2 HD (PT)",
-    "tvgId": "DAZN Eleven 2 HD (PT)",
+    "tvgId": "PT | DAZN 2",
     "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%202.png",
     "genre": "Deportes",
     "streams": [
@@ -349,7 +349,7 @@
   },
   {
     "name": "DAZN Eleven 4 HD (PT)",
-    "tvgId": "DAZN Eleven 4 HD (PT)",
+    "tvgId": "PT | DAZN 4",
     "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%204.png",
     "genre": "Deportes",
     "streams": [
@@ -361,7 +361,7 @@
   },
   {
     "name": "DAZN Eleven 5 HD (PT)",
-    "tvgId": "DAZN Eleven 5 HD (PT)",
+    "tvgId": "PT | DAZN 5",
     "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%205.png",
     "genre": "Deportes",
     "streams": [
@@ -373,8 +373,8 @@
   },
   {
     "name": "Eleven Sports 1 HD (PL)",
-    "tvgId": "Eleven Sports 1 HD (PL)",
-    "poster": "https://tvprofil.com/img/kanali-logo/Eleven_Sports_1_PL_logo.png?1602577920",
+    "tvgId": "Eleven Sports 1 HD.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/3/33/Eleven_Sports_1.svg/revision/latest?cb=20210210162341",
     "genre": "Deportes",
     "streams": [
       {
@@ -385,8 +385,8 @@
   },
   {
     "name": "Eleven Sports 2 HD (PL)",
-    "tvgId": "Eleven Sports 2 HD (PL)",
-    "poster": "https://ocdn.eu/ptv2-images/logo-migrated/eleven-sports-2.png",
+    "tvgId": "Eleven Sports 2 HD.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/d/d1/Eleven_Sports_2.svg/revision/latest?cb=20210210162635",
     "genre": "Deportes",
     "streams": [
       {
@@ -397,8 +397,8 @@
   },
   {
     "name": "Eleven Sports 3 HD (PL)",
-    "tvgId": "Eleven Sports 3 HD (PL)",
-    "poster": "https://www.mm-eu.tv/wordpress/wp-content/uploads/2019/10/ELEVEN_Channel_3.jpg",
+    "tvgId": "Eleven Sports 3 HD.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/0/0f/Eleven_Sports_3.svg/revision/latest?cb=20210210162837",
     "genre": "Deportes",
     "streams": [
       {
@@ -409,8 +409,8 @@
   },
   {
     "name": "Eleven Sports 4 HD (PL)",
-    "tvgId": "Eleven Sports 4 HD (PL)",
-    "poster": "https://s1.vcdn.biz/static/f/5713834861/image.jpg",
+    "tvgId": "Eleven Sports 4 HD.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/c/c8/Eleven_Sports_4.svg/revision/latest?cb=20210210163056",
     "genre": "Deportes",
     "streams": [
       {
@@ -445,13 +445,37 @@
   },
   {
     "name": "CANAL+ Sport HD (PL)",
-    "tvgId": "CANAL+ Sport HD (PL)",
+    "tvgId": "CANAL+ Sport HD.pl",
     "poster": "https://static.wikia.nocookie.net/logopedia/images/6/65/Canal%2B_Sport_2015.svg/revision/latest?cb=20260927115749",
     "genre": "Deportes",
     "streams": [
       {
         "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=cc7b8c39f70aa342248d02c8ab55bafdb4116ed7"
+      }
+    ]
+  },
+  {
+    "name": "CANAL+ Sport 2 HD (PL)",
+    "tvgId": "CANAL+ Sport 2 HD.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/2/2b/Canal%2B_Sport_2_2015.svg/revision/latest?cb=20260927115826",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=6390b1ab967a25777ea2dde1d41b7400cc0601d3"
+      }
+    ]
+  },
+  {
+    "name": "CANAL+ Sport 3 HD (PL)",
+    "tvgId": "CANAL+ Sport 3 HD.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/a/aa/Canal%2B_Sport_3_HD_%282019%29.png/revision/latest/scale-to-width-down/1000?cb=20210731174933",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=3e87464ed8c42ed14464461ea08860a3040a8944"
       }
     ]
   }
