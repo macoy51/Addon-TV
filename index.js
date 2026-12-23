@@ -85,7 +85,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
         return {
             metas: found.map(ch => ({
                 id: ch.id,
-                type: 'tv',
+                type: 'series',
                 name: ch.name,
                 poster: formatLogoUrl(ch.poster),
                 posterShape: 'landscape',
