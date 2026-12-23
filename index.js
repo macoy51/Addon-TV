@@ -115,8 +115,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             posterShape: 'landscape',
             genres: [genreName],
             description: `📂 Categoría: ${genreName}\n📺 Canales disponibles: ${list.length}\n\nPulsa para ver los canales de esta categoría.`
-            }
-        }
+        };
     });
 
     return { metas };
@@ -126,6 +125,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
     if (type !== 'tv') return { meta: null };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
+
     // Si el ID es una categoría (ej: iptv_cat_deportes)
     if (id.startsWith('iptv_cat_')) {
         const targetSlug = id.replace('iptv_cat_', '');
@@ -167,7 +167,47 @@ builder.defineMetaHandler(async ({ type, id }) => {
                 description: `📂 ${genreName} · ${catChannels.length} canales disponibles`,
                 videos
             }
+        };
+    }
+
+    // Si el ID es un canal individual (ej: al entrar desde el buscador)
+    const channel = channels.find(ch => ch.id === id);
+    if (!channel) return { meta: null };
+
+    const prog = getCurrentProgram(epg, channel.tvgId);
+    let description = `Canal: ${channel.name}\nCategoría: ${channel.genre}\nFuentes disponibles: ${channel.streams.length}`;
+
+    if (prog) {
+        const horaInicio = formatHour(prog.start);
+        const horaFin = formatHour(prog.stop);
+        const rango = (horaInicio && horaFin) ? ` (${horaInicio} - ${horaFin})` : '';
+        const barra = buildProgressBar(prog.start, prog.stop, 12);
+        const nextHora = formatHour(prog.nextStart);
+
+        const lines = [`🔴 EN EMISIÓN${rango}: ${prog.now}`];
+        if (barra) lines.push(barra);
+        if (prog.desc) lines.push(`\n${prog.desc}`);
+        if (prog.next && prog.next !== 'No disponible') {
+            lines.push(`\n⏭️ A CONTINUACIÓN${nextHora ? ` (${nextHora})` : ''}: ${prog.next}`);
+        } else {
+            lines.push(`\n⏭️ A CONTINUACIÓN: No disponible`);
         }
+        description = lines.join('\n');
+    }
+
+    return {
+        meta: {
+            id: channel.id,
+            type: 'tv',
+            name: channel.name,
+            poster: formatLogoUrl(channel.poster),
+            logo: channel.poster || '',
+            background: channel.poster || '',
+            posterShape: 'landscape',
+            genres: [channel.genre],
+            description
+        }
+    };
 });
 
 builder.defineStreamHandler(async ({ type, id }) => {
