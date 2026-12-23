@@ -442,5 +442,17 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=93927c37f60221f66e7421c7ae96aead7b353bab"
       }
     ]
+  },
+  {
+    "name": "CANAL+ Sport HD (PL)",
+    "tvgId": "CANAL+ Sport HD (PL)",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/6/65/Canal%2B_Sport_2015.svg/revision/latest?cb=20260927115749",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=cc7b8c39f70aa342248d02c8ab55bafdb4116ed7"
+      }
+    ]
   }
 ]
