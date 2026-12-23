@@ -120,47 +120,53 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
 
     return { metas };
 });
+
 builder.defineMetaHandler(async ({ type, id }) => {
     if (type !== 'tv') return { meta: null };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
-    const channel = channels.find(ch => ch.id === id);
-    if (!channel) return { meta: null };
+    // Si el ID es una categoría (ej: iptv_cat_deportes)
+    if (id.startsWith('iptv_cat_')) {
+        const targetSlug = id.replace('iptv_cat_', '');
+        const catChannels = channels.filter(ch => slugifyGenre(ch.genre) === targetSlug);
+        if (!catChannels.length) return { meta: null };
 
-    const prog = getCurrentProgram(epg, channel.tvgId);
-    let description = `Canal: ${channel.name}\nCategoría: ${channel.genre}\nFuentes disponibles: ${channel.streams.length}`;
+        const genreName = (catChannels[0].genre || 'General').trim();
 
-    if (prog) {
-        const horaInicio = formatHour(prog.start);
-        const horaFin = formatHour(prog.stop);
-        const rango = (horaInicio && horaFin) ? ` (${horaInicio} - ${horaFin})` : '';
-        const barra = buildProgressBar(prog.start, prog.stop, 12);
-        const nextHora = formatHour(prog.nextStart);
+        const videos = catChannels.map(ch => {
+            const prog = getCurrentProgram(epg, ch.tvgId);
+            const horaInicio = prog ? formatHour(prog.start) : '';
+            const horaFin = prog ? formatHour(prog.stop) : '';
+            const rango = (horaInicio && horaFin) ? ` (${horaInicio} - ${horaFin})` : '';
+            const barra = prog ? buildProgressBar(prog.start, prog.stop, 12) : '';
 
-        const lines = [`🔴 EN EMISIÓN${rango}: ${prog.now}`];
-        if (barra) lines.push(barra);
-        if (prog.desc) lines.push(`\n${prog.desc}`);
-        if (prog.next && prog.next !== 'No disponible') {
-            lines.push(`\n⏭️ A CONTINUACIÓN${nextHora ? ` (${nextHora})` : ''}: ${prog.next}`);
-        } else {
-            lines.push(`\n⏭️ A CONTINUACIÓN: No disponible`);
-        }
-        description = lines.join('\n');
-    }
+            const descParts = [];
+            if (prog && prog.now) {
+                descParts.push(`🔴${rango} ${prog.now}`);
+                if (barra) descParts.push(barra);
+            }
+            descParts.push(`📡 Enlaces: ${ch.streams.length}`);
 
-    return {
-        meta: {
-            id: channel.id,
-            type: 'tv',
-            name: channel.name,
-            poster: formatLogoUrl(channel.poster),
-            logo: channel.poster || '',
-            background: channel.poster || '',
-            posterShape: 'landscape',
-            genres: [channel.genre],
-            description: description
-        }
-    };
+            return {
+                id: ch.id,
+                title: ch.name,
+                thumbnail: formatLogoUrl(ch.poster),
+                overview: descParts.join('\n')
+            };
+        });
+
+        return {
+            meta: {
+                id,
+                type: 'tv',
+                name: genreName,
+                poster: formatLogoUrl(catChannels.find(c => c.poster)?.poster || ''),
+                posterShape: 'landscape',
+                genres: [genreName],
+                description: `📂 ${genreName} · ${catChannels.length} canales disponibles`,
+                videos
+            }
+        };
 });
 
 builder.defineStreamHandler(async ({ type, id }) => {
