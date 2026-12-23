@@ -257,11 +257,14 @@ function getCurrentProgram(epgMap, tvgId) {
     for (let i = 0; i < programs.length; i++) {
         const p = programs[i];
         if (p.start && p.stop && now >= p.start && now <= p.stop) {
-            const next = programs[i + 1] ? programs[i + 1].title : 'No disponible';
+            const nextProg = programs[i + 1];
             return {
                 now: p.title,
                 desc: p.desc,
-                next: next
+                start: p.start,
+                stop: p.stop,
+                next: nextProg ? nextProg.title : 'No disponible',
+                nextStart: nextProg ? nextProg.start : null
             };
         }
     }

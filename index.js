@@ -8,18 +8,39 @@ const JSON_URL = process.env.JSON_URL || '';
 const M3U_URL = process.env.M3U_URL || '';
 const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'https://mitv-nuvio.duckdns.org';
-const ADMIN_PASS = process.env.ADMIN_PASS || 'guijo55'; // Opcional: protege /admin con contraseña
+const ADMIN_PASS = process.env.ADMIN_PASS || 'guijo55';
 
-/**
- * Crea un lienzo 5:4 (500x400) con un margen de seguridad amplio (pad=110)
- * El logo queda en la "zona segura" central para que Nuvio nunca lo corte ni por los lados ni por arriba/abajo
- */
+function formatHour(dateInput) {
+    if (!dateInput) return '';
+    const d = new Date(dateInput);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleTimeString('es-ES', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Europe/Madrid'
+    });
+}
+
+function buildProgressBar(start, stop, length = 12) {
+    const now = Date.now();
+    const s = new Date(start).getTime();
+    const e = new Date(stop).getTime();
+
+    if (isNaN(s) || isNaN(e) || e <= s) return '';
+
+    const ratio = Math.max(0, Math.min(1, (now - s) / (e - s)));
+    const filled = Math.round(ratio * length);
+    const empty = length - filled;
+    const pct = Math.round(ratio * 100);
+
+    return `${'▓'.repeat(filled)}${'░'.repeat(empty)} ${pct}%`;
+}
+
 function formatLogoUrl(originalUrl) {
     if (!originalUrl) return 'https://via.placeholder.com/500x400/141414/FFFFFF?text=TV';
     if (originalUrl.includes('via.placeholder.com')) return originalUrl;
 
     const encoded = encodeURIComponent(originalUrl);
-    // w=500, h=400 (proporción intermedia 5:4) + pad=110 (margen amplio en los 4 lados)
     return `https://wsrv.nl/?url=${encoded}&w=500&h=400&fit=contain&cbg=141414&pad=110`;
 }
 
@@ -32,13 +53,13 @@ const manifest = {
     types: ['tv'],
     idPrefixes: ['iptv_'],
     catalogs: [
-    {
-        type: 'tv',
-        id: 'todos_canales', // El catálogo que ya tienes
-        name: 'TV',
-        extra: [{ name: 'genre', options: ['General', 'Deportes', 'Cine', 'Nacionales'] }]
-    },
-]
+        {
+            type: 'tv',
+            id: 'todos_canales',
+            name: 'TV',
+            extra: [{ name: 'genre', options: ['General', 'Deportes', 'Cine', 'Nacionales'] }]
+        }
+    ]
 };
 
 const builder = new addonBuilder(manifest);
@@ -62,16 +83,32 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
         const prog = getCurrentProgram(epg, ch.tvgId);
         const titleText = (prog && prog.now) ? prog.now : ch.name;
 
+        const horaInicio = prog ? formatHour(prog.start) : '';
+        const horaFin = prog ? formatHour(prog.stop) : '';
+        const rango = (horaInicio && horaFin) ? ` (${horaInicio} - ${horaFin})` : '';
+        const barra = prog ? buildProgressBar(prog.start, prog.stop, 12) : '';
+        const nextHora = prog ? formatHour(prog.nextStart) : '';
+
+        const descLines = [];
+        if (prog && prog.now) {
+            descLines.push(`🔴 AHORA${rango}: ${prog.now}`);
+            if (barra) descLines.push(barra);
+            if (prog.next && prog.next !== 'No disponible') {
+                descLines.push(`⏭️ SIGUIENTE${nextHora ? ` (${nextHora})` : ''}: ${prog.next}`);
+            } else {
+                descLines.push(`⏭️ SIGUIENTE: No disponible`);
+            }
+        }
+        descLines.push(`📡 Enlaces disponibles: ${ch.streams.length}`);
+
         return {
             id: ch.id,
             type: 'tv',
-            name: ch.name,
+            name: titleText,
             poster: formatLogoUrl(ch.poster),
             posterShape: 'landscape',
             genres: [ch.genre],
-            description: prog
-                ? `🔴 AHORA: ${prog.now}\n⏭️ SIGUIENTE: ${prog.next}\n📡 Enlaces disponibles: ${ch.streams.length}`
-                : `📡 Enlaces disponibles: ${ch.streams.length}`
+            description: descLines.join('\n')
         };
     });
 
@@ -89,7 +126,21 @@ builder.defineMetaHandler(async ({ type, id }) => {
     let description = `Canal: ${channel.name}\nCategoría: ${channel.genre}\nFuentes disponibles: ${channel.streams.length}`;
 
     if (prog) {
-        description = `🔴 EN EMISIÓN: ${prog.now}\n\n${prog.desc}\n\n⏭️ A CONTINUACIÓN: ${prog.next}`;
+        const horaInicio = formatHour(prog.start);
+        const horaFin = formatHour(prog.stop);
+        const rango = (horaInicio && horaFin) ? ` (${horaInicio} - ${horaFin})` : '';
+        const barra = buildProgressBar(prog.start, prog.stop, 12);
+        const nextHora = formatHour(prog.nextStart);
+
+        const lines = [`🔴 EN EMISIÓN${rango}: ${prog.now}`];
+        if (barra) lines.push(barra);
+        if (prog.desc) lines.push(`\n${prog.desc}`);
+        if (prog.next && prog.next !== 'No disponible') {
+            lines.push(`\n⏭️ A CONTINUACIÓN${nextHora ? ` (${nextHora})` : ''}: ${prog.next}`);
+        } else {
+            lines.push(`\n⏭️ A CONTINUACIÓN: No disponible`);
+        }
+        description = lines.join('\n');
     }
 
     return {
@@ -139,10 +190,8 @@ builder.defineStreamHandler(async ({ type, id }) => {
     return { streams };
 });
 
-// Servidor Express combinado (Addon Stremio + Panel /admin + /refresh)
 const app = express();
 
-// Middleware opcional de contraseña básica para /admin si ADMIN_PASS está configurada en Render
 function checkAdminAuth(req, res, next) {
     if (!ADMIN_PASS) return next();
     const auth = req.headers.authorization;
@@ -165,12 +214,10 @@ app.get('/admin', checkAdminAuth, async (req, res) => {
         genre: c.genre,
         streams: c.streams
     }));
-    // Escapar </script> por seguridad al incrustar JSON en HTML
     const safeJson = JSON.stringify(cleanChannels).replace(/</g, '\\u003c');
     res.send(renderAdminHTML(safeJson));
 });
 
-// Comprobador de estado de streams (evita errores CORS y corta la descarga tras leer la cabecera)
 app.get('/admin/check-stream', async (req, res) => {
     const streamUrl = (req.query.url || '').trim();
     if (!streamUrl || !/^https?:\/\//i.test(streamUrl)) {
@@ -178,7 +225,7 @@ app.get('/admin/check-stream', async (req, res) => {
     }
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000); // 8 segundos máx.
+    const timeout = setTimeout(() => controller.abort(), 8000);
 
     try {
         const response = await fetch(streamUrl, {
@@ -187,7 +234,6 @@ app.get('/admin/check-stream', async (req, res) => {
         });
 
         clearTimeout(timeout);
-        // Cancelamos la descarga del cuerpo para no consumir ancho de banda
         if (response.body && typeof response.body.cancel === 'function') {
             await response.body.cancel().catch(() => {});
         }
@@ -216,8 +262,6 @@ app.get('/playlist.m3u', async (req, res) => {
 
         const baseUrl = 'https://mitv-nuvio.duckdns.org';
         const epgHeaderUrl = 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml';
-        
-        // Cabecera exacta con salto de línea en blanco debajo
         let m3u = `#EXTM3U url-tvg="${epgHeaderUrl}" \n\n`;
 
         channels.forEach(ch => {
@@ -246,8 +290,6 @@ app.get('/playlist.m3u', async (req, res) => {
         });
 
         res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-        
-        // Solo fuerza descarga de archivo si se pide con ?download=1
         if (req.query.download === '1') {
             res.setHeader('Content-Disposition', 'attachment; filename="playlist.m3u"');
         }
@@ -264,7 +306,6 @@ app.get('/refresh', (req, res) => {
     res.json({ ok: true, message: 'Caché borrada. Los nuevos datos se cargarán en la próxima petición.' });
 });
 
-// Montar las rutas oficiales de Stremio (/manifest.json, /catalog/..., /meta/..., /stream/...)
 app.use('/', getRouter(builder.getInterface()));
 
 const PORT = process.env.PORT || 7000;
