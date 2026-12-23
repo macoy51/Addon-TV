@@ -116,6 +116,18 @@
     ]
   },
   {
+    "name": "LaLiga TV Hypermotion 2 HD",
+    "tvgId": "LaLiga TV Hypermotion 2 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion%202.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "LaLiga TV Hypermotion 2 HD",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=93927c37f60221f66e7421c7ae96aead7b353bab"
+      }
+    ]
+  },
+  {
     "name": "DAZN 1 HD",
     "tvgId": "DAZN 1 HD",
     "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png",
@@ -428,18 +440,6 @@
       {
         "label": "Eleven Sports 1 4K (PL)",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=7ac2d74ef6df9d15012992d7e0e635a95f58c652"
-      }
-    ]
-  },
-  {
-    "name": "LaLiga TV Hypermotion 2 HD",
-    "tvgId": "LaLiga TV Hypermotion 2 HD",
-    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion%202.png",
-    "genre": "Deportes",
-    "streams": [
-      {
-        "label": "LaLiga TV Hypermotion 2 HD",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=93927c37f60221f66e7421c7ae96aead7b353bab"
       }
     ]
   },
