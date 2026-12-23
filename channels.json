@@ -538,5 +538,65 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=9231f38e71a85ad24b4c11a5e360992e30c916ed"
       }
     ]
+  },
+  {
+    "name": "DAZN 1 Bar HD (DE)",
+    "tvgId": "DE | DAZN 1",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=897e73c9d578848f596585314ecb9ae067c0e229"
+      }
+    ]
+  },
+  {
+    "name": "DAZN 2 Bar HD (DE)",
+    "tvgId": "DE | DAZN 2",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%202.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=12ea555d431dbe51fc8e4ca745aec09fe22a4865"
+      }
+    ]
+  },
+  {
+    "name": "BeIN Sports 1 (BE)",
+    "tvgId": "BeIN Sports 1 (BE)",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/c/c4/BeINSports1.svg/revision/latest?cb=20220419110315",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=bba1905fcd1c4975aec544047bf8e4cd23ce3fe0"
+      }
+    ]
+  },
+  {
+    "name": "BeIN Sports 2 (BE)",
+    "tvgId": "BeIN Sports 2 (BE)",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/b/b1/Bein_sports2_2017.svg/revision/latest?cb=20220419110806",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=edb507e38394d614c9ff55805c9d354ae13210bc"
+      }
+    ]
+  },
+  {
+    "name": "BeIN Sports 3 (BE)",
+    "tvgId": "BeIN Sports 3 (BE)",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/5/51/Bein_Sports_3.svg/revision/latest/scale-to-width-down/300?cb=20220419111150",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=731bd3336ec0986ff9100efe40dbaf1473a22cf8"
+      }
+    ]
   }
 ]
