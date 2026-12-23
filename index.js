@@ -57,7 +57,7 @@ const manifest = {
             type: 'tv',
             id: 'todos_canales',
             name: 'TV',
-            extra: [{ name: 'genre', options: ['General', 'Deportes', 'Cine', 'Entretenimiento', 'Nacionales'] }]
+            extra: [{ name: 'genre', options: ['Deportes', 'Entretenimiento', 'General'] }]
         }
     ]
 };
