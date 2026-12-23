@@ -502,5 +502,41 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=5f595b1bbade5e7c915d99f90645f4c30d4ba540"
       }
     ]
+  },
+  {
+    "name": "Ziggo Sport (NL)",
+    "tvgId": "Ziggo Sport.nl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/6/69/Ziggo_Sport_2026.svg/revision/latest?cb=20260115185920",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=fcd7621df513f600652b4813d5d8fd1daed60058"
+      }
+    ]
+  },
+  {
+    "name": "Ziggo Sport 2 (NL)",
+    "tvgId": "Ziggo Sport 2.nl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/c/c2/Ziggo_Sport_2_2026.svg/revision/latest/scale-to-width-down/300?cb=20260115194843",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=868a6187d6aeec65ded84bd777814c9f7b7a9027"
+      }
+    ]
+  },
+  {
+    "name": "Ziggo Sport 6 (NL)",
+    "tvgId": "Ziggo Sport 6.nl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/8/8d/Ziggo_Sport_6_2026.svg/revision/latest/scale-to-width-down/300?cb=20260115200139",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=9231f38e71a85ad24b4c11a5e360992e30c916ed"
+      }
+    ]
   }
 ]
