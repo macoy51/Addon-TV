@@ -31,9 +31,10 @@ function renderAdminHTML(initialChannelsJson) {
         button {
             cursor: pointer; border: none; border-radius: 6px; padding: 9px 14px;
             font-weight: 600; font-size: 0.9rem; color: white; background: var(--primary);
-            transition: background 0.15s;
+            transition: background 0.15s, opacity 0.15s;
         }
         button:hover { background: var(--primary-hover); }
+        button:disabled { opacity: 0.35; cursor: not-allowed; }
         button.secondary { background: #2a2f40; }
         button.secondary:hover { background: #373e54; }
         button.success { background: var(--success); }
@@ -104,6 +105,8 @@ function renderAdminHTML(initialChannelsJson) {
         .status-ok { background: rgba(48, 164, 108, 0.2); color: #5dd898; }
         .status-fail { background: rgba(229, 72, 77, 0.2); color: #ff8b8e; }
         .card-btns { display: flex; flex-direction: column; gap: 6px; }
+        .order-btns { display: flex; gap: 4px; }
+        .order-btns button { flex: 1; padding: 5px 8px; font-size: 0.78rem; }
         .toast {
             position: fixed; bottom: 20px; right: 20px; background: var(--success);
             color: white; padding: 12px 18px; border-radius: 8px; font-weight: 600;
@@ -132,7 +135,7 @@ function renderAdminHTML(initialChannelsJson) {
     <header>
         <div>
             <h1>📺 Gestor de Canales IPTV</h1>
-            <small style="color: var(--muted)">Edita tus canales, agrupa IDs de AceStream y descarga tu channels.json</small>
+            <small style="color: var(--muted)">Edita tus canales, ordénalos, agrupa IDs de AceStream y descarga tu channels.json</small>
         </div>
         <div class="actions">
             <button type="button" class="secondary" onclick="importFile()">📂 Importar JSON</button>
@@ -142,8 +145,6 @@ function renderAdminHTML(initialChannelsJson) {
             <button type="button" class="secondary" onclick="copyM3U()">📋 Copiar M3U</button>
             <button type="button" class="success" onclick="downloadM3U()">⬇️ Descargar M3U</button>
             <button type="button" class="secondary" onclick="refreshServerCache()">🔄 Refrescar Caché</button>
-
-            
         </div>
     </header>
 
@@ -337,14 +338,24 @@ function renderAdminHTML(initialChannelsJson) {
         showToast('Canal eliminado');
     }
 
+    function moveChannel(index, direction) {
+        var newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= channels.length) return;
+        var temp = channels[index];
+        channels[index] = channels[newIndex];
+        channels[newIndex] = temp;
+        renderList();
+    }
+
     function renderList() {
         var listEl = document.getElementById('channelsList');
         var query = document.getElementById('searchBox').value.toLowerCase();
+        var isFiltering = query.length > 0;
         document.getElementById('count').textContent = channels.length;
         listEl.innerHTML = '';
 
         channels.forEach(function(ch, index) {
-            if (query && ch.name.toLowerCase().indexOf(query) === -1 && (ch.genre || '').toLowerCase().indexOf(query) === -1) {
+            if (isFiltering && ch.name.toLowerCase().indexOf(query) === -1 && (ch.genre || '').toLowerCase().indexOf(query) === -1) {
                 return;
             }
             var streamsHtml = (ch.streams || []).map(function(s, sIdx) {
@@ -375,6 +386,10 @@ function renderAdminHTML(initialChannelsJson) {
                     '<div class="stream-list-mini">' + streamsHtml + '</div>' +
                 '</div>' +
                 '<div class="card-btns">' +
+                    '<div class="order-btns">' +
+                        '<button type="button" class="secondary" title="Subir canal" onclick="moveChannel(' + index + ', -1)"' + (index === 0 || isFiltering ? ' disabled' : '') + '>▲</button>' +
+                        '<button type="button" class="secondary" title="Bajar canal" onclick="moveChannel(' + index + ', 1)"' + (index === channels.length - 1 || isFiltering ? ' disabled' : '') + '>▼</button>' +
+                    '</div>' +
                     '<button type="button" class="secondary" onclick="editChannel(' + index + ')">Editar</button>' +
                     '<button type="button" class="danger" onclick="deleteChannel(' + index + ')">Borrar</button>' +
                 '</div>';
@@ -522,49 +537,49 @@ function renderAdminHTML(initialChannelsJson) {
     }
 
     function copyM3U() {
-    fetch('/playlist.m3u')
-        .then(function(res) {
-            if (!res.ok) throw new Error('Error generando M3U');
-            return res.text();
-        })
-        .then(function(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(function() {
-                    showToast('M3U copiado al portapapeles');
-                }).catch(function() {
+        fetch('/playlist.m3u')
+            .then(function(res) {
+                if (!res.ok) throw new Error('Error generando M3U');
+                return res.text();
+            })
+            .then(function(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(function() {
+                        showToast('M3U copiado al portapapeles');
+                    }).catch(function() {
+                        fallbackCopy(text);
+                    });
+                } else {
                     fallbackCopy(text);
-                });
-            } else {
-                fallbackCopy(text);
-            }
-        })
-        .catch(function(err) {
-            console.error(err);
-            showToast('Error al copiar la lista M3U');
-        });
+                }
+            })
+            .catch(function(err) {
+                console.error(err);
+                showToast('Error al copiar la lista M3U');
+            });
     }
 
     function downloadM3U() {
-    fetch('/playlist.m3u')
-        .then(function(res) {
-            if (!res.ok) throw new Error('Error generando M3U');
-            return res.text();
-        })
-        .then(function(text) {
-            var blob = new Blob([text], { type: 'audio/x-mpegurl;charset=utf-8' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'playlist.m3u';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Archivo playlist.m3u descargado');
-        })
-        .catch(function(err) {
-            console.error(err);
-            showToast('Error al descargar playlist.m3u');
-        });
-    }    
+        fetch('/playlist.m3u')
+            .then(function(res) {
+                if (!res.ok) throw new Error('Error generando M3U');
+                return res.text();
+            })
+            .then(function(text) {
+                var blob = new Blob([text], { type: 'audio/x-mpegurl;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'playlist.m3u';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Archivo playlist.m3u descargado');
+            })
+            .catch(function(err) {
+                console.error(err);
+                showToast('Error al descargar playlist.m3u');
+            });
+    }
 
     function fallbackCopy(text) {
         var textarea = document.createElement('textarea');
@@ -610,7 +625,7 @@ function renderAdminHTML(initialChannelsJson) {
         };
         reader.readAsText(file);
     }
-    
+
     function refreshServerCache() {
         fetch('/refresh').then(function(res) {
             if (res.ok) showToast('Caché del servidor actualizada');
