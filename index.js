@@ -46,11 +46,11 @@ function formatLogoUrl(originalUrl) {
 
 const manifest = {
     id: 'org.custom.iptv.epg',
-    version: '1.3.0',
+    version: '1.3.1',
     name: 'Mis Canales TV + EPG',
     description: 'Canales IPTV agrupados (JSON / M3U / AceStream) con EPG',
     resources: ['catalog', 'meta', 'stream'],
-    types: ['tv'],
+    types: ['series'],
     idPrefixes: ['iptv_'],
     catalogs: [
         {
