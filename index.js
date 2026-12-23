@@ -115,6 +115,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
             posterShape: 'landscape',
             genres: [genreName],
             description: `📂 Categoría: ${genreName}\n📺 Canales disponibles: ${list.length}\n\nPulsa para ver los canales de esta categoría.`
+            }
         };
     });
 
