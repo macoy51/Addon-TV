@@ -46,7 +46,7 @@ function formatLogoUrl(originalUrl) {
 
 const manifest = {
     id: 'org.custom.iptv.epg',
-    version: '1.3.0',
+    version: '1.5.0',
     name: 'Mis Canales TV + EPG',
     description: 'Canales IPTV agrupados (JSON / M3U / AceStream) con EPG',
     resources: ['catalog', 'meta', 'stream'],
@@ -57,7 +57,10 @@ const manifest = {
             type: 'tv',
             id: 'todos_canales',
             name: 'TV',
-            extra: [{ name: 'genre', options: ['Deportes', 'Entretenimiento', 'General'] }]
+            extra: [
+                { name: 'genre', options: ['Deportes', 'Entretenimiento', 'General'] },
+                { name: 'search', isRequired: false }
+            ]
         }
     ]
 };
@@ -77,44 +80,47 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
     if (type !== 'tv' || id !== 'todos_canales') return { metas: [] };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
+    let filtered = channels;
 
-    // Si el usuario usa el buscador, devolvemos los canales directamente
+    if (extra && extra.genre) {
+        filtered = filtered.filter(ch => (ch.genre || 'General').trim().toLowerCase() === extra.genre.toLowerCase());
+    }
+
     if (extra && extra.search) {
         const query = extra.search.toLowerCase();
-        const found = channels.filter(ch => ch.name.toLowerCase().includes(query));
-        return {
-            metas: found.map(ch => ({
-                id: ch.id,
-                type: 'tv',
-                name: ch.name,
-                poster: formatLogoUrl(ch.poster),
-                posterShape: 'landscape',
-                genres: [ch.genre],
-                description: `Canal de ${ch.genre}`
-            }))
-        };
+        filtered = filtered.filter(ch => ch.name.toLowerCase().includes(query));
     }
 
-    // Agrupar canales por categoría (genre)
-    const groups = new Map();
-    for (const ch of channels) {
-        const genreName = (ch.genre || 'General').trim();
-        if (!groups.has(genreName)) groups.set(genreName, []);
-        groups.get(genreName).push(ch);
-    }
+    const metas = filtered.map(ch => {
+        const prog = getCurrentProgram(epg, ch.tvgId);
+        const titleText = (prog && prog.now) ? prog.now : ch.name;
 
-    // Devolver 1 tarjeta por cada categoría
-    const metas = Array.from(groups.entries()).map(([genreName, list]) => {
-        const slug = slugifyGenre(genreName);
-        const firstPoster = list.find(c => c.poster)?.poster || '';
+        const horaInicio = prog ? formatHour(prog.start) : '';
+        const horaFin = prog ? formatHour(prog.stop) : '';
+        const rango = (horaInicio && horaFin) ? ` (${horaInicio} - ${horaFin})` : '';
+        const barra = prog ? buildProgressBar(prog.start, prog.stop, 12) : '';
+        const nextHora = prog ? formatHour(prog.nextStart) : '';
+
+        const descLines = [];
+        if (prog && prog.now) {
+            descLines.push(`🔴 AHORA${rango}: ${prog.now}`);
+            if (barra) descLines.push(barra);
+            if (prog.next && prog.next !== 'No disponible') {
+                descLines.push(`⏭️ SIGUIENTE${nextHora ? ` (${nextHora})` : ''}: ${prog.next}`);
+            } else {
+                descLines.push(`⏭️ SIGUIENTE: No disponible`);
+            }
+        }
+        descLines.push(`📡 Enlaces disponibles: ${ch.streams.length}`);
+
         return {
-            id: `iptv_cat_${slug}`,
+            id: ch.id,
             type: 'tv',
-            name: genreName,
-            poster: formatLogoUrl(firstPoster),
+            name: titleText,
+            poster: formatLogoUrl(ch.poster),
             posterShape: 'landscape',
-            genres: [genreName],
-            description: `📂 Categoría: ${genreName}\n📺 Canales disponibles: ${list.length}\n\nPulsa para ver los canales de esta categoría.`
+            genres: [ch.genre],
+            description: descLines.join('\n')
         };
     });
 
