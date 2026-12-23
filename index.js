@@ -46,11 +46,11 @@ function formatLogoUrl(originalUrl) {
 
 const manifest = {
     id: 'org.custom.iptv.epg',
-    version: '1.3.1',
+    version: '1.3.0',
     name: 'Mis Canales TV + EPG',
     description: 'Canales IPTV agrupados (JSON / M3U / AceStream) con EPG',
     resources: ['catalog', 'meta', 'stream'],
-    types: ['series'],
+    types: ['tv'],
     idPrefixes: ['iptv_'],
     catalogs: [
         {
@@ -85,7 +85,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
         return {
             metas: found.map(ch => ({
                 id: ch.id,
-                type: 'series',
+                type: 'tv',
                 name: ch.name,
                 poster: formatLogoUrl(ch.poster),
                 posterShape: 'landscape',
@@ -122,7 +122,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
 });
 
 builder.defineMetaHandler(async ({ type, id }) => {
-    if (type !== 'tv' && type !== 'series') return { meta: null };
+    if (type !== 'tv') return { meta: null };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
 
