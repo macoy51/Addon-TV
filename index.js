@@ -122,7 +122,7 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
 });
 
 builder.defineMetaHandler(async ({ type, id }) => {
-    if (type !== 'tv') return { meta: null };
+    if (type !== 'tv' && type !== 'series') return { meta: null };
 
     const { channels, epg } = await getIPTVData({ jsonUrl: JSON_URL, m3uUrl: M3U_URL, epgUrl: EPG_URL });
 
