@@ -598,5 +598,125 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=731bd3336ec0986ff9100efe40dbaf1473a22cf8"
       }
     ]
+  },
+  {
+    "name": "Polsat Sport Premium 1 (PL)",
+    "tvgId": "Polsat Sport Premium 1.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/6/66/Polsat_Sport_Premium_1_2021_horizontal_gradient.svg/revision/latest?cb=20210819120938",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=4ce55db7e578ff52a6e526cf610e477464b8a99f"
+      }
+    ]
+  },
+  {
+    "name": "Polsat Sport Premium 2 (PL)",
+    "tvgId": "Polsat Sport Premium 2.pl",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/6/65/Polsat_Sport_Premium_2_2021_horizontal_gradient.svg/revision/latest?cb=20210819121807",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=3147c586346aee00c005d1caa55204d38678c95f"
+      }
+    ]
+  },
+  {
+    "name": "Sky Sport Football (UK)",
+    "tvgId": "UK | Sky Sport Football",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Sky%20Sport%20Football.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=8dbe2d515e9131fa311353537736f8c94be9b26d"
+      }
+    ]
+  },
+  {
+    "name": "Sky Sport Main Event (UK)",
+    "tvgId": "UK | Sky Sport Main Event",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Sky%20Sport%20Main%20Event.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=eab7aeef0218ce8b0752e596e4792b69eda4df5e"
+      }
+    ]
+  },
+  {
+    "name": "Premier Sports 1 (UK)",
+    "tvgId": "UK | Premier Sports 1",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/8/8c/PS_Logo_STACKED_4.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=75a56863b6fe0407ad4305b4d7ee5643c3923565"
+      }
+    ]
+  },
+  {
+    "name": "Premier Sports 2 (UK)",
+    "tvgId": "UK | Premier Sports 2",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/f/fc/Premier_Sports_2_II.svg/revision/latest?cb=20230516195653",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=4903ca695edb64bc72ae29eb85a5333ba0139537"
+      }
+    ]
+  },
+  {
+    "name": "TNT Sports 1 (UK)",
+    "tvgId": "UK | TNT Sports 1",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/5/5a/TNT_Sports_1_HD_%282023%29.svg/revision/latest?cb=20230717231158",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=efc60cfe5e3a349baa02bcc49f6647c21a9c3c5b"
+      }
+    ]
+  },
+  {
+    "name": "TNT Sports 2 (UK)",
+    "tvgId": "UK | TNT Sports 2",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/7/7d/TNT_Sports_2_HD_%282023%29.svg/revision/latest/scale-to-width-down/200?cb=20230717231157",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d63d8a57cf471394bfa9f619bbd68b01ae27a801"
+      }
+    ]
+  },
+  {
+    "name": "TNT Sports 3 (UK)",
+    "tvgId": "UK | TNT Sports 3",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/1/1c/TNT_Sports_3_HD_%282023%29.svg/revision/latest/scale-to-width-down/200?cb=20230717231156",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=5f966c123759de46dff29c379266b7a403452033"
+      }
+    ]
+  },
+  {
+    "name": "TNT Sports 4 (UK)",
+    "tvgId": "UK | TNT Sports 4",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/8/8a/TNT_Sports_4_HD_%282023%29.svg/revision/latest/scale-to-width-down/200?cb=20230717231155",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=fc5089d8e1519872fdf951779ccbca913acc9bce"
+      }
+    ]
   }
 ]
