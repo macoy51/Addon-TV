@@ -718,5 +718,185 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=fc5089d8e1519872fdf951779ccbca913acc9bce"
       }
     ]
+  },
+  {
+    "name": "RTL+ Sport Event 1 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 1 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=a7319ebd54cb1db9a9db1574929ca8d305a323d3"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 2 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 2 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=e360a96fb4bbe1cb8a7862a6514c4c284eeec466"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 3 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 3 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=8b3c5f9ec938c3d3950bc4c989428d266bd4bd5b"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 4 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 4 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=784da1ced871f6d3f6bf25f29664bfd39f6130a6"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 5 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 5 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=81284e9a279ee23cbc4a7400bd9531f127d20fe5"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 6 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 6 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=c065ab169f75ced1d34fbcab6b84a5fa4ca73e30"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 7 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 7 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=eec3f8107e008cec3679f76e078deeefd1348a3e"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 8 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 8 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=ce4ae0c3491acd4272340029139ba25642e2516b"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 9 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 9 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=a435581e6cba56972e48cf4519d1b2af735eec2f"
+      }
+    ]
+  },
+  {
+    "name": "RTL+ Sport Event 10 (DE)",
+    "tvgId": "DE | RTL+ Sport Event 10 (DE)",
+    "poster": "https://upload.wikimedia.org/wikipedia/commons/a/a0/RTL%2B_Logo_2021_schwarz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=e6cce13cb4005ec3c7d77db47865385927a7ab7e"
+      }
+    ]
+  },
+  {
+    "name": "Setanta Live 1 (RU)",
+    "tvgId": "Setanta Sports 1.ru",
+    "poster": "https://static.wikia.nocookie.net/logopedia/images/b/b8/Setanta_Sports_1_2023.svg/revision/latest/scale-to-width-down/1000?cb=20230804042515",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=42fe2ce3ef6b92653a74d85b6e98c2ba0abee707"
+      }
+    ]
+  },
+  {
+    "name": "Матч! футбол 1 HD (RU)",
+    "tvgId": "Матч! Футбол 1.ru",
+    "poster": "https://ntvplus.tv/files/image/01/17/29/mqs.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b28db77c5084da7993395d77df96c30bb134f0a9"
+      }
+    ]
+  },
+  {
+    "name": "Матч! футбол 2 HD(RU)",
+    "tvgId": "Матч! Футбол 2.ru",
+    "poster": "https://ntvplus.tv/files/image/01/17/30/olz.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=ffbf8c687c788d9a1a7c651e24802ee773ff3f04"
+      }
+    ]
+  },
+  {
+    "name": "Матч! футбол 3 HD (RU)",
+    "tvgId": "Матч! Футбол 3.ru",
+    "poster": "https://ntvplus.tv/files/image/01/17/31/u02.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b6baa046075d82da300fc1b16de96067a8b9540e"
+      }
+    ]
+  },
+  {
+    "name": "PimpleTV (RU)",
+    "tvgId": "PimpleTV (RU)",
+    "poster": "https://i.ibb.co/bM2qnfBS/Pimpletv.png",
+    "genre": "Deportes",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=e38b33c56332de27ff25df223cdf488b1ec6051f"
+      }
+    ]
   }
 ]
