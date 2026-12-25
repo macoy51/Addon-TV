@@ -146,10 +146,9 @@ function parseXMLTVDate(dateStr) {
 
     let timestamp = Date.UTC(year, month, day, hour, min, sec);
 
-    // Ajustar zona horaria si viene indicada (+0100, -0500, etc.)
     const tzMatch = dateStr.match(/([+-])(\d{2})(\d{2})/);
     if (tzMatch) {
-        const sign = tzMatch[1] === '+' ? -1 : 1; // Si es +0100, restamos 1h para llevarlo a UTC real
+        const sign = tzMatch[1] === '+' ? -1 : 1;
         const offsetHours = parseInt(tzMatch[2], 10);
         const offsetMins = parseInt(tzMatch[3], 10);
         timestamp += sign * ((offsetHours * 60 + offsetMins) * 60 * 1000);
@@ -159,70 +158,88 @@ function parseXMLTVDate(dateStr) {
 }
 
 /**
- * Descarga y procesa XML o XML.GZ automáticamente
+ * Descarga y procesa una o varias URLs XML / XML.GZ separadas por comas
  */
-async function parseEPG(epgUrl) {
-    if (!epgUrl) {
+async function parseEPG(epgUrlInput) {
+    const urls = Array.isArray(epgUrlInput)
+        ? epgUrlInput.map(u => String(u || '').trim()).filter(Boolean)
+        : String(epgUrlInput || '').split(',').map(u => u.trim()).filter(Boolean);
+
+    if (urls.length === 0) {
         console.log('AVISO EPG: La variable EPG_URL está vacía.');
         return {};
     }
 
-    try {
-        console.log(`Descargando EPG desde: ${epgUrl}`);
-        const res = await fetch(epgUrl);
-        if (!res.ok) {
-            throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+    const parser = new XMLParser({
+        ignoreAttributes: false,
+        attributeNamePrefix: '@_',
+        isArray: (name) => name === 'programme'
+    });
+
+    const epgMap = {};
+    let totalProgrammes = 0;
+
+    for (const url of urls) {
+        try {
+            console.log(`Descargando EPG desde: ${url}`);
+            const res = await fetch(url);
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status} - ${res.statusText}`);
+            }
+
+            const buffer = await res.buffer();
+            let xmlText = '';
+
+            if ((buffer[0] === 0x1f && buffer[1] === 0x8b) || url.toLowerCase().endsWith('.gz')) {
+                console.log('Archivo EPG comprimido (.gz) detectado, descomprimiendo...');
+                xmlText = zlib.gunzipSync(buffer).toString('utf-8');
+            } else {
+                xmlText = buffer.toString('utf-8');
+            }
+
+            const jsonObj = parser.parse(xmlText);
+            const programmes = jsonObj?.tv?.programme || [];
+
+            const localMap = {};
+            for (const prog of programmes) {
+                const rawChannelId = prog['@_channel'];
+                if (!rawChannelId) continue;
+
+                const key = String(rawChannelId).trim().toLowerCase();
+                if (!localMap[key]) localMap[key] = [];
+
+                const title = typeof prog.title === 'object' ? prog.title['#text'] : prog.title;
+                const desc = typeof prog.desc === 'object' ? prog.desc['#text'] : prog.desc;
+
+                localMap[key].push({
+                    start: parseXMLTVDate(prog['@_start']),
+                    stop: parseXMLTVDate(prog['@_stop']),
+                    title: title || 'Sin título',
+                    desc: desc || ''
+                });
+            }
+
+            let addedChannels = 0;
+            for (const [key, progs] of Object.entries(localMap)) {
+                if (!epgMap[key]) {
+                    progs.sort((a, b) => (a.start?.getTime() || 0) - (b.start?.getTime() || 0));
+                    epgMap[key] = progs;
+                    totalProgrammes += progs.length;
+                    addedChannels++;
+                }
+            }
+
+            console.log(`EPG OK (${url}): +${addedChannels} canales nuevos añadidos.`);
+        } catch (error) {
+            console.error(`ERROR cargando EPG (${url}):`, error.message);
         }
-
-        const buffer = await res.buffer();
-        let xmlText = '';
-
-        // Comprobar cabecera mágica GZIP (0x1f 0x8b) o extensión .gz
-        if ((buffer[0] === 0x1f && buffer[1] === 0x8b) || epgUrl.toLowerCase().endsWith('.gz')) {
-            console.log('Archivo EPG comprimido (.gz) detectado, descomprimiendo...');
-            xmlText = zlib.gunzipSync(buffer).toString('utf-8');
-        } else {
-            xmlText = buffer.toString('utf-8');
-        }
-
-        const parser = new XMLParser({
-            ignoreAttributes: false,
-            attributeNamePrefix: '@_',
-            isArray: (name) => name === 'programme' // Garantiza que siempre sea array aunque haya 1 programa
-        });
-
-        const jsonObj = parser.parse(xmlText);
-        const programmes = jsonObj?.tv?.programme || [];
-        const epgMap = {};
-
-        for (const prog of programmes) {
-            const rawChannelId = prog['@_channel'];
-            if (!rawChannelId) continue;
-
-            // Normalizamos a minúsculas para evitar fallos por mayúsculas/minúsculas
-            const key = String(rawChannelId).trim().toLowerCase();
-            if (!epgMap[key]) epgMap[key] = [];
-
-            const title = typeof prog.title === 'object' ? prog.title['#text'] : prog.title;
-            const desc = typeof prog.desc === 'object' ? prog.desc['#text'] : prog.desc;
-
-            epgMap[key].push({
-                start: parseXMLTVDate(prog['@_start']),
-                stop: parseXMLTVDate(prog['@_stop']),
-                title: title || 'Sin título',
-                desc: desc || ''
-            });
-        }
-
-        const totalChannels = Object.keys(epgMap).length;
-        console.log(`EPG cargada correctamente: ${totalChannels} canales y ${programmes.length} programas.`);
-        console.log('Ejemplos de IDs en tu EPG:', Object.keys(epgMap).slice(0, 10));
-
-        return epgMap;
-    } catch (error) {
-        console.error('ERROR CRÍTICO cargando EPG:', error.message);
-        return {};
     }
+
+    const totalChannels = Object.keys(epgMap).length;
+    console.log(`EPG total combinada: ${totalChannels} canales y ${totalProgrammes} programas.`);
+    console.log('Ejemplos de IDs en tu EPG:', Object.keys(epgMap).slice(0, 10));
+
+    return epgMap;
 }
 
 async function getIPTVData({ jsonUrl, m3uUrl, epgUrl }) {
