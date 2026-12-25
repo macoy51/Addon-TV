@@ -250,19 +250,19 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "DAZN F1 HD",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=02be332ebead0484a5354fa25e97b6833b8b129e"
       },
       {
-        "label": "DAZN F1 HD (opción 2)",
+        "label": "Opción 2",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=f8b0eae8fda973cf426311541d1668aa592f0a8c"
       },
       {
-        "label": "DAZN F1 HD (opción 3)",
+        "label": "Opción 3",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=20086a76248efe8d5230c15d41c69bae8fa6381c"
       },
       {
-        "label": "DAZN F1 HD (opción 4)",
+        "label": "Opción 4",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=27d11bbeb3026231d52de16b1fac48da7a099247"
       }
     ]
@@ -274,15 +274,15 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "DAZN MotoGP HD",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=da0e753297be3820bab96bb472bd9d2a148d10c1"
       },
       {
-        "label": "DAZN MotoGP HD (opción 2)",
+        "label": "Opción 2",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=aaf8f939186264a31449c5e31ebf424965b0369f"
       },
       {
-        "label": "DAZN MotoGP HD (opción 3)",
+        "label": "Opción 3",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=e18b79bce27f6ee8eef9a1fc811bb5f80e4b558c"
       }
     ]
@@ -294,11 +294,11 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "M+ Deportes HD",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=ebca4a63ce3bfda7b272964a1acc5227218184a4"
       },
       {
-        "label": "M+ Deportes HD (opción 2)",
+        "label": "Opción 2",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=acb510858f34c3c6fd5f79395b031abd6885c2b3"
       }
     ]
@@ -310,11 +310,11 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "Eurosport 1 HD",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=0db68ab752b50e6bb257eef22d102c1d29cd92ea"
       },
       {
-        "label": "Eurosport 1 HD (opción 2)",
+        "label": "Opción 2",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=714e14e6d6e27660fd25a75b57b0ac5580fe705d"
       }
     ]
@@ -326,11 +326,11 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "Eurosport 2 HD",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=24f940fef7e270b6b3ae5d9dc713a80c8345cfba"
       },
       {
-        "label": "Eurosport 2 HD (opción 2)",
+        "label": "Opción 2",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=dc4ccb9e72550bc72be9360aa7d77e337ad11ecc"
       }
     ]
@@ -342,7 +342,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "DAZN Eleven 1 HD (PT)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=36cad67fed5a739757a9db844a551aa845a8d51b"
       }
     ]
@@ -354,7 +354,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "DAZN Eleven 2 HD (PT)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d08013df6e437a1fdf1e0c34f573fdf6a40c7fce"
       }
     ]
@@ -366,7 +366,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "DAZN Eleven 4 HD (PT)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=dae7d1251f069516cc0a9c8f15f6639d2a17df1e"
       }
     ]
@@ -378,7 +378,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "DAZN Eleven 5 HD (PT)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=4dbe63b44fc4f439f5b634c0d2aa7e0cccad808a"
       }
     ]
@@ -390,7 +390,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "Eleven Sports 1 HD (PL)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=14407b00d454cb7dc0d70aa26e8bbc554f457f00"
       }
     ]
@@ -402,7 +402,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "Eleven Sports 2 HD (PL)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=54a4a28882d3cae1ca19de5d4b022ebea40351f9"
       }
     ]
@@ -414,7 +414,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "Eleven Sports 3 HD (PL)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b146ee4b6e16c9df58e27bd02ffd6cea840ff212"
       }
     ]
@@ -426,7 +426,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "Eleven Sports 4 HD (PL)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=458a0ddd7d193f6d2750cd14d03a47f47a808e09"
       }
     ]
@@ -438,7 +438,7 @@
     "genre": "Deportes",
     "streams": [
       {
-        "label": "Eleven Sports 1 4K (PL)",
+        "label": "Opción 1",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=7ac2d74ef6df9d15012992d7e0e635a95f58c652"
       }
     ]
