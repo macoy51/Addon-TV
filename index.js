@@ -8,7 +8,7 @@ const JSON_URL = process.env.JSON_URL || '';
 const M3U_URL = process.env.M3U_URL || '';
 const EPG_URL = process.env.EPG_URL || 'https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiaiptv.xml', https://www.tdtchannels.com/epg/TV.xml;
 const ACESTREAM_ENGINE = process.env.ACESTREAM_ENGINE || 'https://mitv-nuvio.duckdns.org';
-const ADMIN_PASS = process.env.ADMIN_PASS || 'guijo55';
+const ADMIN_PASS = process.env.ADMIN_PASS || '';
 
 function formatHour(dateInput) {
     if (!dateInput) return '';
