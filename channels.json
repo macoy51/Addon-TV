@@ -901,8 +901,8 @@
   },
   {
     "name": "La 1",
-    "tvgId": "La1.TV",
-    "poster": "https://graph.facebook.com/la1detve/picture?width=200&height=200",
+    "tvgId": "La 1 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%201.png",
     "genre": "General",
     "streams": [
       {
@@ -917,8 +917,8 @@
   },
   {
     "name": "La 2",
-    "tvgId": "La2.TV",
-    "poster": "https://graph.facebook.com/la2detve/picture?width=200&height=200",
+    "tvgId": "La 2 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%202.png",
     "genre": "General",
     "streams": [
       {
