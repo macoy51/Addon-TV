@@ -898,5 +898,97 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=e38b33c56332de27ff25df223cdf488b1ec6051f"
       }
     ]
+  },
+  {
+    "name": "La 1",
+    "tvgId": "La1.TV",
+    "poster": "https://graph.facebook.com/la1detve/picture?width=200&height=200",
+    "genre": "General",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8"
+      },
+      {
+        "label": "Opción 2",
+        "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=15619&avod=1&coppa=0&td=6&is_lat=[LMT]&dnt=[DNS]&us_privacy=[US_PRIVACY]&did=[DEVICE_ID]&ip=[IP]&ua=[UA]&ifa_type=[IFA_TYPE]&app_bundle=[APP_BUNDLE]"
+      }
+    ]
+  },
+  {
+    "name": "La 2",
+    "tvgId": "La2.TV",
+    "poster": "https://graph.facebook.com/la2detve/picture?width=200&height=200",
+    "genre": "General",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://rtvelivestream.rtve.es/rtvesec/la2/la2_main_dvr.m3u8"
+      },
+      {
+        "label": "Opción 2",
+        "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=15618"
+      }
+    ]
+  },
+  {
+    "name": "Antena 3",
+    "tvgId": "Antena 3 HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Antena%203.png",
+    "genre": "General",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "url:60f23bdbb97530166ac675df448ed4202b63e24d"
+      }
+    ]
+  },
+  {
+    "name": "Cuatro",
+    "tvgId": "Cuatro HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Cuatro.png",
+    "genre": "General",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "url:84ac4eab0ddea4cad9caab340ae80d21adf008e5"
+      }
+    ]
+  },
+  {
+    "name": "Telecinco",
+    "tvgId": "Telecinco HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Telecinco.png",
+    "genre": "General",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "url:776270625de013e7c0f4f7ec24f84b61a8f97d09"
+      }
+    ]
+  },
+  {
+    "name": "La Sexta",
+    "tvgId": "La Sexta HD",
+    "poster": "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%20Sexta.png",
+    "genre": "General",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "url:8476e00b6f484b1f8611fa09b8ffcd5490da5b48"
+      }
+    ]
+  },
+  {
+    "name": "La Séptima",
+    "tvgId": "LaSeptima.TV",
+    "poster": "https://pbs.twimg.com/profile_images/2074450480743297024/UTvLXCSQ_200x200.jpg",
+    "genre": "General",
+    "streams": [
+      {
+        "label": "Opción 1",
+        "url": "https://www.youtube.com/watch?v=ErraEILevPE"
+      }
+    ]
   }
 ]
