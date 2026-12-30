@@ -939,7 +939,7 @@
     "streams": [
       {
         "label": "Opción 1",
-        "url": "url:60f23bdbb97530166ac675df448ed4202b63e24d"
+        "url": "http://localhost:8000/api/v1/player/sessions/19088b1590fd4563a7fa26152f536e43/index.m3u8"
       }
     ]
   },
