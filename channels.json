@@ -446,7 +446,7 @@
   {
     "name": "CANAL+ Sport HD (PL)",
     "tvgId": "CANAL+ Sport HD.pl",
-    "poster": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Logo_Canal%2B_Sport_2013.svg",
+    "poster": "https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/poland/canal-plus-sport-pl.png",
     "genre": "Deportes",
     "streams": [
       {
@@ -458,7 +458,7 @@
   {
     "name": "CANAL+ Sport 2 HD (PL)",
     "tvgId": "CANAL+ Sport 2 HD.pl",
-    "poster": "https://static.wikia.nocookie.net/logopedia/images/2/2b/Canal%2B_Sport_2_2015.svg/revision/latest?cb=20260927115826",
+    "poster": "https://github.com/tv-logo/tv-logos/blob/main/countries/poland/canal-plus-sport-2-pl.png?raw=true",
     "genre": "Deportes",
     "streams": [
       {
