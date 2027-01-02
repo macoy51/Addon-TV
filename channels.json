@@ -83,7 +83,7 @@
     "streams": [
       {
         "label": "Opción 1",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=4ec1a0823be8bfe40426fdec515b3ff8f7a701e9"
       },
       {
         "label": "Opción 2",
@@ -91,15 +91,11 @@
       },
       {
         "label": "Opción 3",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=9562bd4ec2b56a496471f82b3cdf12e12d6edce2"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=71a6691cd58f93cec454d0d54441589db7da3da6"
       },
       {
         "label": "Opción 4",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=143365f98dbe6c62d0be1e48403f2a31a060e725"
-      },
-      {
-        "label": "Opción 5",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=ca3f0edd17216f4c8056d2c07801fec7087ab551"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c"
       }
     ]
   },
