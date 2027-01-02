@@ -139,11 +139,7 @@
       },
       {
         "label": "Opción 2",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=bb2d66e9e35c23e2b0d5e5eec1c9b3ede4296bdc"
-      },
-      {
-        "label": "Opción 3",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=6e904462be06833545511759daeea780cac0e162"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=47160ba2811b9704d0f23c75d75ce55b19e551ab"
       }
     ]
   },
@@ -159,11 +155,7 @@
       },
       {
         "label": "Opción 2",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=2f2454fb1f0c70807683d6c6dc28d766a4f1f2ea"
-      },
-      {
-        "label": "Opción 3",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d5e95b6c9ca37d3691a06c845b77d4f2e8b78b67"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=4f6e522a34ac5bbb9f3b1a2370a3a7a79dbcdf33"
       }
     ]
   },
@@ -175,7 +167,7 @@
     "streams": [
       {
         "label": "Opción 1",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=84d4a97e05e2bd5885eb9b0bc07aa95e8f4f079d"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=7e90956539f4e1318a63f3960e4f75c7c7c5a3b8"
       }
     ]
   },
