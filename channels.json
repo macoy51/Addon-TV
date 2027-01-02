@@ -7,27 +7,7 @@
     "streams": [
       {
         "label": "Opción 1",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7"
-      },
-      {
-        "label": "Opción 2",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=b91951d96a8365cb27a6820f40987a381d409497"
-      },
-      {
-        "label": "Opción 3",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=2a5128d0fda82161ceb5c5ac76a7ff8f6eaf3a46"
-      },
-      {
-        "label": "Opción 4",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=d303159b5547a464ed870d881a37c90fac96d764"
-      },
-      {
-        "label": "Opción 5",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=f660e3a54a5430377416880af26cb820c806a030"
-      },
-      {
-        "label": "Opción 6",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=bd49245aabf870196425d318f2df3a08ab1fee95"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38"
       }
     ]
   },
@@ -46,20 +26,28 @@
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb"
       },
       {
-        "label": "Opción 3",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=645dc3b0e135e5e0a354d81f7f6faaf32561700b"
-      },
-      {
-        "label": "Opción 4",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=6bdb9b7e3dd3a9a1e53ab962ac681db6219c54a8"
-      },
-      {
         "label": "Opción 5",
         "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=3bfecb2b7552ad6956bf9f2e489d7dbb58f149af"
       },
       {
+        "label": "Opción 4",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=9a3a98e6f1371e99eaa17a7551c7b15b17801850"
+      },
+      {
+        "label": "Opción 5",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=01c52b5bb76beab34cf2c72112c5e0911007cedc"
+      },
+      {
         "label": "Opción 6",
-        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=3b3634a62aefad855c4ef988797430e11792e551"
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=249d1232183e723e026f7ec51023c5822256e3ce"
+      },
+      {
+        "label": "Opción 7",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=dbc7248acd28774541173f6ed30cbd51d13e08be"
+      },
+      {
+        "label": "Opción 8",
+        "url": "https://mitv-nuvio.duckdns.org/ace/getstream?id=fa65d52c0a29174f2035507a30f94dd41c567419"
       }
     ]
   },
